@@ -1,5 +1,7 @@
-# ****** COJAC User Guide ******
-
+<p align="center">
+<img src="https://github.com/Cojac/Cojac/wiki/images/logo-cojac-512.png" />
+<h1 align="center">**************** User Guide ****************</h1>
+</p>
 
 1. [Introduction](home#1-introduction)
 
@@ -623,4 +625,3 @@ the COJAC project:
 - Romain Monnard (without whom the "wrapping" would still be an unimplemented dream - many thanks!)
 - Sylvain Julmy (for populating 3 "rich number" types)
 - Lucy Linder (for improving the whole and preparing the release on GitHub)
-
