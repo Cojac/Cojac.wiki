@@ -3,37 +3,37 @@
 <h1 align="center">********** User Guide **********</h1>
 </p>
 
-1. [Introduction](home#1-introduction)
+1. [Introduction](home#1---introduction)
 
-  1. [Overview](home#11-overview)
-  2. [Launching an application with COJAC](home#12-launching-an-application-with-cojac)
-  3. [Links and notes](home#13-links-and-notes)
+  1. [Overview](#11---overview)
+  2. [Launching an application with COJAC](home##12---launching-an-application-with-cojac)
+  3. [Links and notes](home#13---links-and-notes)
   
-2. [COJAC: the numerical sniffer](home#2-cojac-the-numerical-sniffer)
+2. [COJAC: the numerical sniffer](home#2---cojac-the-numerical-sniffer)
   
-  1. [What COJAC considers suspicious](home#21-what-cojac-considers-suspicious)
-  2. [Configuring what COJAC will detect](home#22-configuring-what-cojac-will-detect)
-  3. [Configuring how COJAC will signal the detected problems](home#23-configuring-how-cojac-will-signal-the-detected-problems)
-  4. [Instrumenting without executing](home#24-instrumenting-without-executing)
-  5. [Example](home#25-example)
-  6. [JMX feature](home#26-jmx-feature)
+  1. [What COJAC considers suspicious](home#21---what-cojac-considers-suspicious)
+  2. [Configuring what COJAC will detect](home#22---configuring-what-cojac-will-detect)
+  3. [Configuring how COJAC will signal the detected problems](home#23---configuring-how-cojac-will-signal-the-detected-problems)
+  4. [Instrumenting without executing](home#24---instrumenting-without-executing)
+  5. [Example](home#25---example)
+  6. [JMX feature](home#26---jmx-feature)
   
-3. [COJAC: the enriching wrapper](home#3-cojac-the-enriching-wrapper)
+3. [COJAC: the enriching wrapper](home#3---cojac-the-enriching-wrapper)
 
-  1. [Our wrapping mechanism](home#31-our-wrapping-mechanism)
-  2. [Number model "BigDecimal"](home#32-number-model-bigdecimal)
-  3. [Number model "Interval computation"](home#33-number-model-interval-computation)
-  4. [Number model "Discrete stochastic arithmetic"](home#34-number-model-discrete-stochastic-arithmetic)
-  5. [Number model "Automatic differentiation"](home#35-number-model-automatic-differentiation)
+  1. [Our wrapping mechanism](home#31---our-wrapping-mechanism)
+  2. [Number model "BigDecimal"](home#32---number-model-bigdecimal)
+  3. [Number model "Interval computation"](home#33---number-model-interval-computation)
+  4. [Number model "Discrete stochastic arithmetic"](home#34---number-model-discrete-stochastic-arithmetic)
+  5. [Number model "Automatic differentiation"](home#35---number-model-automatic-differentiation)
 
-4. [Detailed usage](home#4-detailed-usage)
+4. [Detailed usage](home#4---detailed-usage)
 
-5. [Limitations and known issues](home#5-limitations-and-known-issues)
+5. [Limitations and known issues](home#5---limitations-and-known-issues)
 
-  1. [Issues with the sniffer](home#51-issues-with-the-sniffer)
-  2. [Issues with the wrapper](home#52-issues-with-the-wrapper)
+  1. [Issues with the sniffer](home#51---issues-with-the-sniffer)
+  2. [Issues with the wrapper](home#52---issues-with-the-wrapper)
 
-6. [And now...](home#6-and-now)
+6. [And now...](home#6---and-now)
 
 --------------------------------------------------
 # 1 - Introduction
@@ -55,15 +55,15 @@ COJAC is in fact a two-fold tool:
 on either integers (eg overflow) or floating point numbers (eg 
 cancellation or NaN outcome). This can be of great help to detect vicious bugs 
 involving annoying events that normally happen silently in the Java Virtual 
-Machine. See [�2](home#2-cojac-the-numerical-sniffer). This tool is pretty 
+Machine. See [§2](home#2---cojac-the-numerical-sniffer). This tool is pretty 
 stable and efficient (but can't handle constant expressions evaluated at compile-time).
 
 - an **_"enriching wrapper"_** that automatically converts every float/double data 
 into richer number types, so that you can experiment, at a very low cost, some
 beautiful models such as arbitrary precision numbers, interval computation,
 or even the marvelous automatic differentiation. 
-See [�3](home#3-cojac-the-enriching-wrapper). This second tool is fun but still experimental (some
-[limitations](home#52-issues-with-the-wrapper) such as quite naive models implementation, 
+See [§3](home#3---cojac-the-enriching-wrapper). This second tool is fun but still experimental (some
+[limitations](home#52---issues-with-the-wrapper) such as quite naive models implementation, 
 strong slowdown, poorly tested support for Java8 lambdas, problem when user-code 
 is "called back" from Java library...).
 
@@ -138,7 +138,7 @@ The COJAC sniffer tracks the following kinds of event:
 Note that all these example expressions, when written verbatim in Java, 
 are evaluated at compile-time because they involve only literal values; so in 
 that (uninteresting) case, the problems won't be detected by COJAC (see 
-[known issues](home#51-issues-with-the-sniffer)).
+[known issues](home#51---issues-with-the-sniffer)).
 
 --------------------------------------------------
 ## 2.2 - Configuring what COJAC will detect
