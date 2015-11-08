@@ -1,6 +1,6 @@
 <p align="center">
 <img src="https://github.com/Cojac/Cojac/wiki/images/logo-cojac-512.png" />
-<h1 align="center">**************** User Guide ****************</h1>
+<h1 align="center">********** User Guide **********</h1>
 </p>
 
 1. [Introduction](home#1-introduction)
