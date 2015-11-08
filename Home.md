@@ -619,7 +619,7 @@ the COJAC project:
 
 - Ruggiero Botteon and Diego Cavadini (for the very first pre-prototype)
 - Baptiste Wicht (the major contributor, strong refactoring, testing - many thanks!)
-- Maxime Reymond (for a nice Eclipse Plugin, now (temporarily?) discontinued)
+- Maxime Reymond (for an Eclipse Plugin, now (temporarily?) discontinued)
 - Vincent Pasquier (for switching to the "Java agent" technology)
 - Luis Domingues (for some improvements in the Valgrind cousin Cojac-grind)
 - Romain Monnard (without whom the "wrapping" would still be an unimplemented dream - many thanks!)
