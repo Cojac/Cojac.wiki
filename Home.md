@@ -552,7 +552,7 @@ Two nice tools to enrich Java arithmetic capabilities, on-the-fly:
  -Xs,--summary               Print runtime statistics
  -Xt,--stats                 Print instrumentation statistics
 
-------> https://github.com/frederic-bapst/Cojac <------ 
+------> https://github.com/Cojac/Cojac <------ 
 ```
 
 --------------------------------------------------
@@ -621,7 +621,7 @@ the COJAC project:
 - Baptiste Wicht (the major contributor, strong refactoring, testing - many thanks!)
 - Maxime Reymond (for an Eclipse Plugin, now (temporarily?) discontinued)
 - Vincent Pasquier (for switching to the "Java agent" technology)
-- Luis Domingues (for some improvements in the Valgrind cousin Cojac-grind)
+- Luis Domingues (for improving the Valgrind cousin Cojac-grind)
 - Romain Monnard (without whom the "wrapping" would still be an unimplemented dream - many thanks!)
 - Sylvain Julmy (for populating 3 "rich number" types)
-- Lucy Linder (for improving the whole and preparing the release on GitHub)
+- Lucy Linder (for improving the whole, preparing the release on GitHub, and much more - many thanks!)
