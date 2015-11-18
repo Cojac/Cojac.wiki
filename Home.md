@@ -39,7 +39,8 @@
 # 1 - Introduction
 
 Welcome to COJAC, a tool that leverages in new ways the arithmetic 
-capabilities of the Java programming language.
+capabilities of the Java programming language. The idea is summarized in 
+small demos on [YouTube](https://www.youtube.com/channel/UC7_QBUBV9slZ5SbS9bhOVWA/videos)
 
 If you need a definition for the acronym "COJAC", feel free to choose one of 
 following:
@@ -52,7 +53,7 @@ following:
 COJAC is in fact a two-fold tool: 
 
 - a **_"numerical sniffer"_** that detects anomalies arising in arithmetic operations, 
-on either integers (eg overflow) or floating point numbers (eg 
+on both integers (eg overflow) and floating point numbers (eg 
 cancellation or NaN outcome). This can be of great help to detect vicious bugs 
 involving annoying events that normally happen silently in the Java Virtual 
 Machine. See [§2](home#2---cojac-the-numerical-sniffer). This tool is pretty 
@@ -614,8 +615,8 @@ every Math.* operations with the required precision in the BigDecimal model.
 --------------------------------------------------
 ### Acknowledgements 
 
-Several Computer Science students from HEIA-FR have been involved in some way in
-the COJAC project: 
+Several Computer Science students from [HEIA-FR](https:www.heia-fr.ch) 
+have been involved in some way in the COJAC project: 
 
 - Ruggiero Botteon and Diego Cavadini (for the very first pre-prototype)
 - Baptiste Wicht (the major contributor, strong refactoring, testing - many thanks!)
