@@ -11,6 +11,7 @@ To use COJAC in your IDE, you essentially follow those steps:
   -javaagent:your/path/to/cojac.jar="-Xs -Xf"
   -javaagent:your/path/to/cojac.jar="-Rb 50"
   ```
+
 Warnings go to the console (stderr), where probably file locations like `HelloWorld.java:12` can be clicked to get redirected to an edition buffer.
 
 In Eclipse for instance, it is also possible to define "variables" in run configurations to hold the JVM option, if you want to name. See also [the User Guide](https://github.com/Cojac/Cojac/wiki#12---launching-an-application-with-cojac).
