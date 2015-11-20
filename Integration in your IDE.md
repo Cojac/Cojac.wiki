@@ -14,6 +14,6 @@ To use COJAC in your IDE, you essentially follow those steps:
 
 Warnings go to the console (stderr), where probably file locations like `HelloWorld.java:12` can be clicked to get redirected to an edition buffer.
 
-In Eclipse for instance, it is also possible to define "variables" in run configurations to hold the JVM option, if you want to name. See also [this section](https://github.com/Cojac/Cojac/wiki#12---launching-an-application-with-cojac) of the User Guide.
+In Eclipse for instance, it is also possible to define "variables" in run configurations to hold the JVM option, if you want to name your favorite flags. See also [this section](https://github.com/Cojac/Cojac/wiki#12---launching-an-application-with-cojac) of the User Guide.
 
 The COJAC Team.
