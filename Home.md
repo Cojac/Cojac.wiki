@@ -103,7 +103,7 @@ COJAC is offered (without warranty of any kind) in the hope it can be useful
 for educational purposes, as well as in the software industry. 
 
 You might be interested in the 
-[valgrind-based cousin](https://github.com/frederic-bapst/cojac-grind), a 
+[valgrind-based cousin](https://github.com/Cojac/cojac-grind), a 
 similar tool not limited to the Java world (it acts on any Linux binary).
 
 The concept of _numerical problem sniffer_ is presented in our 
@@ -574,7 +574,7 @@ The sniffer part of COJAC is rather stable. Here are some limitations:
  * The tool targets the JVM only. We focus on Java, but it might be interesting 
  to try it on other JVM-equipped languages (Scala, Jython...). By the way, if 
  you dream of a numerical sniffer not limited to the Java world, have a look at 
- [cojac-grind](https://github.com/frederic-bapst/cojac-grind)...
+ [cojac-grind](https://github.com/Cojac/cojac-grind)...
 
 ## 5.2 - Issues with the wrapper
 
