@@ -615,7 +615,7 @@ every Math.* operations with the required precision in the BigDecimal model.
 --------------------------------------------------
 ### Acknowledgements 
 
-Several Computer Science students from [HEIA-FR](https:www.heia-fr.ch) 
+Several Computer Science students from [HEIA-FR](https://www.heia-fr.ch) 
 have been involved in some way in the COJAC project: 
 
 - Ruggiero Botteon and Diego Cavadini (for the very first pre-prototype)
