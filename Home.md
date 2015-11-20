@@ -608,7 +608,7 @@ every Math.* operations with the required precision in the BigDecimal model.
 
 ...well, happy problem sniffing, and happy number wrapping!  
 
-<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>  ...please give us feedback ;-) (via an issue on github, or `the.google.tool@gmail.com`
+<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>  ...please give us feedback ;-) via an issue on github, or `the.google.tool@gmail.com`.
 
 <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>  The COJAC Team. 
 
