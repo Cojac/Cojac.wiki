@@ -589,6 +589,11 @@ when arrays of numbers are involved.
 * We don't handle the "callbacks" from java library to user code when floating 
 point numbers are being passed around.
 
+* In case of `class A extends J` where `J` is from the java library, and
+offers a method `f()` (with floating point parameters/result) that `A` does
+not redefine : suppose the declaration `A a`, then the call `a.f(...)` fails,
+whereas `((J)a).f(...)` is OK.
+
 * We have tried to handle `invokedynamic` (at least how Java8 compilers 
 use it), but it has not been thoroughly  tested yet, so we expect some problems 
 with Java8 lambdas.
