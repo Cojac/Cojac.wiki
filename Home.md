@@ -131,7 +131,7 @@ The COJAC sniffer tracks the following kinds of event:
 
  * *Integer overflow*: the result is out-of-bounds for a `long` or `int` operation (an arithmetic operation, not the bit-shift operations). Examples: `3*Integer.MAX_VALUE, Integer.MIN_VALUE/-1`
  * *Offending typecasting*: a value loses its essence after a type conversion. Examples: `(short) Long.MAX_VALUE, (int) Float.NaN`. We also detect loss
- of precision when converting int-to-float or long-to-double (not included in release v1.4). Example: `(float)Integer.MAX_VALUE`
+ of precision when converting int-to-float or long-to-double (since release v1.4.1). Example: `(float)Integer.MAX_VALUE`
  * *Smearing*:  adding/subtracting a non-zero floating point number (float or double) has no effect because the two operands have excessively different orders of magnitude. Examples: `(342.0 + 1.0E-43), (342.0 - 1.0E+43)`
  * *Cancellation*: two floating point numbers almost cancel each other after an addition or subtraction, so that the least significant bits (often noise) are promoted to highest significance. Example:  `(3.000001f - 3.0f)`
  * *Questionable comparisons*: two floating point numbers are being compared, but they are very close together. Example: `if (3.000001f >= 3.0f)...`
@@ -589,14 +589,14 @@ when arrays of numbers are involved.
 * We don't handle the "callbacks" from java library to user code when floating 
 point numbers are being passed around.
 
+* We have tried to handle `invokedynamic` (at least how Java8 compilers 
+use it), but it has not been thoroughly  tested yet, so we expect some problems 
+with Java8 lambdas (Cojac 1.4.1 has fixed some problems).
+
 * In case of `class A extends J` where `J` is from the java library, and
 offers a method `f()` (with floating point parameters/result) that `A` does
 not redefine : suppose the declaration `A a`, then the call `a.f(...)` fails,
-whereas `((J)a).f(...)` is OK.
-
-* We have tried to handle `invokedynamic` (at least how Java8 compilers 
-use it), but it has not been thoroughly  tested yet, so we expect some problems 
-with Java8 lambdas.
+whereas `((J)a).f(...)` is OK. This should be fixed in Cojac 1.4.1.
 
 * We don't handle the possible use of Java reflection (in case of method 
 invocations via reflection, we don't apply the necessary transformations). 
