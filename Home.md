@@ -1,5 +1,6 @@
 <p align="center">
-<img src="https://github.com/Cojac/Cojac/wiki/images/logo-cojac-512.png" />
+<img src="https://github.com/Cojac/Cojac/wiki/images/logo-cojac-512.png"
+   style="width: 77%; height: 77%" />
 <h1 align="center">********** User Guide **********</h1>
 </p>
 
