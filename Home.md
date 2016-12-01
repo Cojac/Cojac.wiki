@@ -633,4 +633,6 @@ have been involved in some way in the COJAC project:
 - Luis Domingues (for improving the Valgrind cousin Cojac-grind)
 - Romain Monnard (without whom the "wrapping" would still be an unimplemented dream - many thanks!)
 - Sylvain Julmy (for populating 3 "rich number" types)
-- Lucy Linder (for improving the whole, preparing the release on GitHub, and much more - many thanks!)
+- Lucy Linder (for improving the whole, preparing the release on GitHub, design the first two videos, and much more - many thanks!)
+- Valentin Gazzola (for adding new ways to modify the artithmetic behavior, including changing the rounding mode and forcing double to act like floats)
+- Rémi Badoud (for adding a mode where we rebuild genuine symbolic expressions that we can symbolically simplify, and abstract functions that can be stored either symbolically or like Matlab's Chebfun; and also for adding a Delta-Debugging infrastructure to COJAC)
