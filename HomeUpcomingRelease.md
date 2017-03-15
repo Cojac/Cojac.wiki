@@ -617,6 +617,7 @@ public class HelloSymbolicFunctions {
 Now `c` is no more a `double` value at all, it is an abstract function 
 `f(x)`. 
 
+```
 $ java -javaagent:cojac.jar="-Rsy" demo.HelloSymbolicExpressions
 MUL(ADD(3.0,1.0),DIV(3.0,SUB(3.0,x)))
 -6.0
