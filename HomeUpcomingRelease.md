@@ -20,8 +20,8 @@
 3. [COJAC: the numerical sniffer](home#3---cojac-the-arithmetic-behavior-toolkit)  
 
 4. [COJAC: the enriching wrapper](home#4---cojac-the-enriching-wrapper)  
-    4.1. [Our wrapping mechanism](home#41---our-wrapping-mechanism)
-    4.2. [Number model "BigDecimal"](home#42---number-model-bigdecimal)
+    4.1. [Our wrapping mechanism](home#41---our-wrapping-mechanism)  
+    4.2. [Number model "BigDecimal"](home#42---number-model-bigdecimal)  
     4.3. [Number model "Interval computation"](home#43---number-model-interval-computation)  
     4.4. [Number model "Discrete stochastic arithmetic"](home#44---number-model-discrete-stochastic-arithmetic)  
     4.5. [Number model "Automatic differentiation"](home#45---number-model-automatic-differentiation)
