@@ -4,10 +4,9 @@
 <h1 align="center">********** User Guide **********</h1>
 </p>
 
-1. [Introduction](home#1---introduction)
-
-    1.1. [Overview](home#11---overview)
-    1.2. [Launching an application with COJAC](home#12---launching-an-application-with-cojac)
+1. [Introduction](home#1---introduction)  
+    1.1. [Overview](home#11---overview)  
+    1.2. [Launching an application with COJAC](home#12---launching-an-application-with-cojac)  
     1.3. [Links and notes](home#13---links-and-notes)
   
 2. [COJAC: the numerical sniffer](home#2---cojac-the-numerical-sniffer)
