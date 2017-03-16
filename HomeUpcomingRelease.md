@@ -325,21 +325,40 @@ dramatically.
 ## 3.1 - "Double-as-float" behavior
 
 In this mode, every `double` in your code acts as if it was represented in 
-single precision (like a `float`). 
+single-precision (like a `float`). COJAC offers the most elegant way to experiment
+with this well-known trick. 
+
+Research papers have discussed how Delta-Debugging can be applied in that context,
+to detect which data needs to be represented in double-precision and which can safely
+be kept in single-precision (in order to optimize memory footprint and CPU time).
+We have reproduced the experiment with COJAC, equipping it with a general 
+Delta-Debugging infrastructure. Ask us if you are interested, or have a look at 
+the source code of class `com.github.cojac.deltadebugging.App`.
+
+By the way, just for fun, we have extended the idea of choosing the actual precision
+of `double`, so that it is not a binary choice, but you can choose any number of
+significant bits up to 64. 
 
 --------------------------------------------------
-## 3.1 - "Rounding-mode" behavior
+## 3.2 - "Rounding-mode" behavior
 
-In this mode, the user can override the rounding mode of the computations, a setting that is normally not accessible at all in Java (this has been strongly criticized). We offer this feature in two flavors: 
+In this mode, the user can override the rounding mode of the computations, a setting 
+that is normally not accessible at all in Java (this has been strongly criticized). We
+offer this feature in two flavors: 
 
 * for a common CPU architecture, we have implemented via JNI a native way to 
 set the rounding mode of the CPU in an OS-specific way. So instead of ROUND-TO-NEAREST, 
 you can now specify ROUND-UP, ROUND-DOWN, or ROUND-TOWARDS-ZERO
 
 * a more naive/sloppy realization in pure Java consists in simulating another 
-rounding mode by simply adding an epsilon in the corresponding direction. You have 
-the choice between 
+rounding mode by simply adding an ulp in the corresponding direction. You have 
+the choice between ROUND-UP, ROUND-DOWN, or ROUND-RANDOMLY
 
+--------------------------------------------------
+## 3.2 - "Epsilon-fuzzer" behavior
+
+In this mode, the comparison operators like `<` or `>=` are redefined so that
+the relation is reversed when the two operands are too close together. 
 
 --------------------------------------------------
 # 4 - COJAC: the enriching wrapper
