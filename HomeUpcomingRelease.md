@@ -49,7 +49,7 @@ following:
 - `C`hecking `O`verflows in `JA`va `C`ode
 
 ## 1.1 - Overview
-COJAC is in fact a three-fold tool: 
+COJAC is in fact a many-fold tool: 
 
 - a **_"numerical sniffer"_** that detects anomalies arising in arithmetic operations, 
 on both integers (eg overflow) and floating point numbers (eg 
@@ -59,7 +59,7 @@ Machine. See [§2](home#2---cojac-the-numerical-sniffer). This tool is pretty
 stable and efficient (but can't handle constant expressions evaluated at compile-time).
 
 - a collection of **_new arithmetic behaviors_** that mimic well-known tricks
-that help to increase the confidence against numerical instabilities. This includes: 
+used to increase the confidence against numerical instabilities. This includes: 
 computing as if every `double` was declared as a `float`, changing the 
 default rounding mode, or inverse the result of comparisons when the operands are
 very close together.
@@ -67,8 +67,8 @@ very close together.
 - an **_"enriching wrapper"_** that automatically converts every float/double data 
 into richer number types, so that you can experiment, at a very low programming cost,
 and in the most elegant way, some beautiful models such as arbitrary precision 
-numbers, interval computation, the marvelous automatic differentiation, even 
-symbolic expressions and functions or Chebfun. 
+numbers, interval computation, the marvelous automatic differentiation, and even 
+symbolic expressions or Chebfun. 
 See [§4](home#4---cojac-the-enriching-wrapper). This enriching wrapper is fun 
 and a bit experimental (some
 [limitations](home#62---issues-with-the-wrapper) such as quite naive models 
@@ -164,8 +164,6 @@ COJAC offers a fine-grained configuration of what must be instrumented in the ap
  * `-Ccasts`  to watch the typecasting operations: `L2I`,`I2S`,`I2C`,`I2B`,`D2F`,`D2I`,`D2L`,`F2I`,`F2L`
  * `-Cmath`  to watch the invocations of java.lang.Math methods, like `Math.sqrt` etc.
 
-By default, all detectors are activated.
-
 COJAC instruments the code everywhere, except in classes from the standard library 
 (`java.*`, `javax.*`, ...), and possibly what has been requested to be skipped 
 with one of the mechanisms described below.
@@ -227,7 +225,7 @@ be finally synthesized (with occurrences count).
 --------------------------------------------------
 ## 2.4 - Instrumenting without executing
 
-Early versions of COJAC were able to create "offline" an instrumented version of the 
+Prehistoric versions of COJAC were able to create "offline" an instrumented version of the 
 application code (that can later be executed). We no longer provide this feature: 
 COJAC is designed to apply on-the-fly instrumentation, we advocate its use
 as a diagnostic-enabled java launching means. 
@@ -238,25 +236,26 @@ as a diagnostic-enabled java launching means.
 Here is a small example of what COJAC can do. Let's take a simple class like that: 
 
 ```java
-/*01*/ public class Demo {
-/*02*/   public static void main(String[] args) {
-/*03*/    int a = 2_000_000_000, b = 2_000_000_000;
-/*04*/    int res1 = a + b;
-/*05*/    System.out.println("Adding billions: " + res1);
-/*06*/    double c = 1E22, d = 321;
-/*07*/    double res2 = c + d;
-/*08*/    System.out.println("Adding units to a large number : " + res2);
-/*09*/    double sqrt = Math.sqrt(-1);
-/*10*/    System.out.println("Square root of -1: " + sqrt);
-/*11*/  }
-/*12*/}
+public class Demo {
+  public static void main(String[] args) {
+    int a = 2_000_000_000, b = 2_000_000_000;
+    int res1 = a + b;
+    System.out.println("Adding billions: " + res1);
+    double c = 1E22, d = 321;
+    double res2 = c + d;
+    System.out.println("Adding units to a large number : " + res2);
+    double sqrt = Math.sqrt(-1);
+    System.out.println("Square root of -1: " + sqrt);
+  }
+}
 ```
 
 Compile it with something like `javac Demo.java`. Then, use COJAC to launch 
-this application: `java -javaagent:cojac.jar Demo`.
-And you'll get the following output: 
+this application:  
 
 ```
+$ java -javaagent:cojac.jar Demo
+
 COJAC: Overflow : IADD Demo.main(Demo.java:4)
 Adding billions: -294967296
 COJAC: Absorption: DADD Demo.main(Demo.java:7)
@@ -300,7 +299,7 @@ service:jmx:rmi:///jndi/rmi://localhost:5017/COJAC
 ```
 
 You can access the management interface programmatically or using a tool such 
-as jconsole. This can be great to watch long-term running applications or 
+as `jconsole`. This can be great to watch long-term running applications or 
 web services.
 
 --------------------------------------------------
@@ -458,39 +457,43 @@ and is similar in its way of signaling high relative errors.
 ## 4.5 - Number model "Automatic differentiation" ("forward" mode)
 
 *Automatic differentiation* is an awesome idea (never heard of it? You _should_ have 
-a look!). One reason the technique is not in widespread use lies in the fact that 
-there is a lack of *simple* tools that can show its power. We pretend that the 
+a look!). One reason the technique is not in widespread use lies in the lack 
+of *simple* tools that can show its power. We pretend that the 
 situation dramatically changes thanks to COJAC. 
 
 In the "forward mode" Autodiff model, you somehow "mark" one of your input data as 
-the dependent variable, then compute any functions you want from that value, and
-the various results somehow stores as a second component the derivative against that variable. 
+the independent variable (say X) of interest; then whatever computation that data is
+injected in will be equipped with differentiation: all those results somehow 
+store as a second component the derivative in X. 
 
 This wrapper is activated with the option `-Ra`. 
 Here are the magic methods that are provided:
+
 ```java
-public static double COJAC_MAGIC_asDerivationTarget(double a);
-public static double COJAC_MAGIC_getDerivation(double a);
+public static double asDerivativeVar(double a);
+public static double COJAC_MAGIC_derivative(double a);
 ```
 
 Let's show them in action with a small example.
 
 ```java
 public class AutoDiffForward {
-  public static double COJAC_MAGIC_getDerivation(double a)      { return 0; }
-  public static double COJAC_MAGIC_asDerivationTarget(double a) { return a; }
+  public static double COJAC_MAGIC_derivative(double a) { return 0; }
+  public static double asDerivativeVar(double a) { return a; }
+  
   static double someFunction(double x, double a, double b) {
     double res=a*x*x;     // the computation can be complex,
     res = res + b*x;      // with loops, calls, recursion etc.
     res = res + 1;
     return res;     // f: a X^2 + b X + 1        f': 2aX + b
   }
+  
   public static void main(String[] args) {
     double x=2;
-    x=COJAC_MAGIC_asDerivationTarget(x);  // we'll compute df/dx
+    x=asDerivativeVar(x);  // we'll compute df/dx
     double y=someFunction(x, 3, 4);
     System.out.println("f(2):  "+y);
-    System.out.println("f'(2): "+COJAC_MAGIC_getDerivation(y));
+    System.out.println("f'(2): "+COJAC_MAGIC_derivative(y));
   }
 ```
 
@@ -509,15 +512,15 @@ As you can check, the results are those expected!
 Just to insist: Autodiff is an awesome idea. In the "backward mode" Autodiff 
 model, you perform your various computations, and then you tell one of the results 
 that you are interested in every possible partial derivative. Suddenly, each 
-number variables is getting aware of its role as a dependent variable and is
+number variable is getting aware of its role as a independent variable and is
 happy to give you the corresponding partial derivative. 
 
 Here is a small demo. 
 
 ```
 public class AutodiffBackwardDemo {
-    public static double COJAC_MAGIC_partialDerivativeAgainst(double a) { return 0;}
     public static void COJAC_MAGIC_computePartialDerivatives(double a) {}
+    public static double COJAC_MAGIC_partialDerivativeIn(double a) { return 0;}
 
     public static double somePolynomial0(double x, double y) {
         return 3*x*x + 2*y;
@@ -530,8 +533,8 @@ public class AutodiffBackwardDemo {
         System.out.println("f(x,y): "+r);
         COJAC_MAGIC_computePartialDerivatives(r);
         
-        System.out.println("df/dx: "+COJAC_MAGIC_partialDerivativeAgainst(x));
-        System.out.println("df/dy: "+COJAC_MAGIC_partialDerivativeAgainst(y));
+        System.out.println("df/dx: "+COJAC_MAGIC_partialDerivativeIn(x));
+        System.out.println("df/dy: "+COJAC_MAGIC_partialDerivativeIn(y));
     }
 }
 
@@ -541,9 +544,9 @@ public class AutodiffBackwardDemo {
 
 Symbolic computation is the jewel concept at the heart of brilliant environments 
 like Mathematica or WolframAlpha. Apparently, the way C or Java processes `float`
-or `double` numbers light-years away from that. Before COJAC, the only means 
+or `double` numbers is light-years away from that. Before COJAC, the only means 
 to play with symbolic expressions in Java was to find/develop a library that
-defines new classes for the numbers and methods to combine them with various 
+defines new classes for the numbers and methods to combine them with math 
 operations. 
 
 But, although Java processes standard types purely numerically, there is still a 
@@ -586,7 +589,8 @@ MUL(SUB(3.1,0.1),DIV(3.1,SUB(3.1,0.1)))
 ```
 
 You can see how the `double c` is indeed stored internally; it is only when 
-trying to output the result it that it gets evaluated, applying the simplification rule `F*(E/F)==E`
+trying to output the result that it gets evaluated, 
+here applying the simplification rule `F*(E/F)==E`
 
 We have walked a step further by introducing the concept of an "unknown". So it
 is also possible to define "symbolic functions" :
@@ -599,7 +603,7 @@ public class HelloSymbolicFunctions {
     public static double COJAC_MAGIC_evaluateAt(double fct, double x) { return 0; }
 
     public static void main(String[] args) {
-        double x=COJAC_MAGIC_identityFct();
+        double x=COJAC_MAGIC_identityFct();  // x is the "unknown"
         double a = 3.0, b = a + 1;
         double c = b * (a / (a - x));
         System.out.println(COJAC_MAGIC_toString(c));
@@ -635,9 +639,8 @@ the approach in breadth and depth to develop the Matlab package named *Chebfun*.
 
 We have ported the idea within COJAC. 
 
-
 Again, our contribution is not on the detailed
-features set (improving that is a matter of rewriting in Java the numerical 
+features set (improving that is a matter of rewriting in Java the many numerical 
 recipes that Chebfun embeds in Matlab). The COJAC port is nevertheless a 
 breakthrough in that it shows how existing code that uses simple `double` 
 numbers can be leveraged to be manipulated in a completely new world where
@@ -794,9 +797,7 @@ every Math.* operations with the required precision in the BigDecimal model.
 # 7 - And now...
 
 ...well, happy problem sniffing, and happy number wrapping!  
-
-<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>  ...please give us feedback :smiley: via an issue on github, or `the.google.tool@gmail.com`.
-
+<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>  ...please give us feedback :smiley: via an issue on github, or `the.google.tool@gmail.com`.  
 <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>  The COJAC Team. 
 
 --------------------------------------------------
@@ -812,6 +813,6 @@ have been involved in some way in the COJAC project:
 - Luis Domingues (for improving the Valgrind cousin Cojac-grind)
 - Romain Monnard (without whom the "wrapping" would still be an unimplemented dream - many thanks!)
 - Sylvain Julmy (for populating 3 "rich number" types)
-- Lucy Linder (for improving the whole, preparing the release on GitHub, design the first two videos, and much more - many thanks!)
+- Lucy Linder (for improving the whole, preparing the release on GitHub, design the first two videos, and more - many thanks!)
 - Valentin Gazzola (for adding new ways to modify the artithmetic behavior, including changing the rounding mode and forcing double to act like floats)
 - Rémi Badoud (for adding a mode where we rebuild genuine symbolic expressions that we can symbolically simplify, and abstract functions that can be stored either symbolically or like Matlab's Chebfun; and also for adding a Delta-Debugging infrastructure to COJAC)
