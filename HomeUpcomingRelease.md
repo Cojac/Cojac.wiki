@@ -21,10 +21,10 @@
 
 4. [COJAC: the enriching wrapper](home#4---cojac-the-enriching-wrapper)  
     4.1. [Our wrapping mechanism](home#41---our-wrapping-mechanism)  
-    4.2. [Number model "BigDecimal"](home#42---number-model-bigdecimal)  
-    4.3. [Number model "Interval computation"](home#43---number-model-interval-computation)  
-    4.4. [Number model "Discrete stochastic arithmetic"](home#44---number-model-discrete-stochastic-arithmetic)  
-    4.5. [Number model "Automatic differentiation"](home#45---number-model-automatic-differentiation)
+    4.2. [Wrapper "BigDecimal"](home#42---wrapper-bigdecimal)  
+    4.3. [Wrapper "Interval computation"](home#43---wrapper-interval-computation)  
+    4.4. [Wrapper "Discrete stochastic arithmetic"](home#44---wrapper-discrete-stochastic-arithmetic)  
+    4.5. [Wrapper "Automatic differentiation"](home#45---wrapper-automatic-differentiation)
 
 5. [Detailed usage](home#5---detailed-usage)  
 
@@ -305,12 +305,49 @@ web services.
 --------------------------------------------------
 # 3 - COJAC: the arithmetic behavior toolkit
 
+In fact, the "Numerical Sniffer" is one example of a more general mechanism in
+which COJAC somehow redefines the standard operations on `float`/`double`. 
+Shouting a warning message when an operation suffers from a numerical artifact is 
+not the only possible change in the arithmetic behavior we have implemented.
+
+There is a set of tricks that are commonly used to track potential numerical 
+instabilities (see e.g. [that paper]
+(http://www.davidhbailey.com/dhbpapers/numerical-bugs.pdf)
+from Bailey). 
+
+We have equipped COJAC with a couple of typical techniques that 
+have been proposed to help detect numerical instabilities. The idea is to change 
+a little bit the computation, just to see if the result varies slightly or 
+dramatically. 
+
+
+--------------------------------------------------
+## 3.1 - "Double-as-float" behavior
+
+In this mode, every `double` in your code acts as if it was represented in 
+single precision (like a `float`). 
+
+--------------------------------------------------
+## 3.1 - "Rounding-mode" behavior
+
+In this mode, the user can override the rounding mode of the computations, a setting that is normally not accessible at all in Java (this has been strongly criticized). We offer this feature in two flavors: 
+
+* for a common CPU architecture, we have implemented via JNI a native way to 
+set the rounding mode of the CPU in an OS-specific way. So instead of ROUND-TO-NEAREST, 
+you can now specify ROUND-UP, ROUND-DOWN, or ROUND-TOWARDS-ZERO
+
+* a more naive/sloppy realization in pure Java consists in simulating another 
+rounding mode by simply adding an epsilon in the corresponding direction. You have 
+the choice between 
+
+
 --------------------------------------------------
 # 4 - COJAC: the enriching wrapper
 
-We have been working on the automatic replacement of the primitive types 
-float/double (as well as their "standard wrapper" counterpart Float/Double) by 
-objects that realize richer number models.
+To expand further what new powers could be given to the traditional floating
+point numbers, we have been working on the automatic replacement of the 
+primitive types `float`/`double` (as well as their "standard wrapper" 
+counterpart Float/Double) by objects that realize richer number models.
 
 Now our poor old floating point numbers can be enriched in various ways, 
 that we only start to study. There are still limitations, but... yes we did it!
@@ -348,7 +385,7 @@ public static String COJAC_MAGIC_toString(double n); // internal representation
   
 ```
 
-## 4.2 - Number model "BigDecimal"
+## 4.2 - Wrapper "BigDecimal"
 
 Our first "enriched number" type provides arbitrary precision numbers, where
 the number of significant digits is specified at runtime. The implementation 
@@ -414,7 +451,7 @@ prompt> java -javaagent:cojac.jar="-Rb 2" HelloMrCojac
 3.3 3.3
 ```
 
-## 4.3 - Number model "Interval computation"
+## 4.3 - Wrapper "Interval computation"
 
 The traditional float/double types compute approximate results (due to possible 
 rounding), but they can give no information at all about how far we get from 
@@ -435,7 +472,7 @@ instance, we systematically round up/down instead of adjusting the
 rounding mode. Nevertheless, the strength and simplicity of the automatic wrapping 
 should not be underestimated.
 
-## 4.4 - Number model "Discrete stochastic arithmetic"
+## 4.4 - Wrapper "Discrete stochastic arithmetic"
 
 Interval computation is known to offer strong guarantees, but also to be overly 
 pessimistic in the estimation of the relative error (the interval is often far 
@@ -454,7 +491,7 @@ This wrapper is activated with the option `-Rs`.
 That wrapper offers the same magic methods as our interval computation model, 
 and is similar in its way of signaling high relative errors.
 
-## 4.5 - Number model "Automatic differentiation" ("forward" mode)
+## 4.5 - Wrapper "Automatic differentiation" ("forward" mode)
 
 *Automatic differentiation* is an awesome idea (never heard of it? You _should_ have 
 a look!). One reason the technique is not in widespread use lies in the lack 
@@ -507,7 +544,7 @@ f'(x): 16.0
 
 As you can check, the results are those expected!
 
-## 4.6 - Number model "Automatic differentiation" ("backward" mode)
+## 4.6 - Wrapper "Automatic differentiation" ("backward" mode)
 
 Just to insist: Autodiff is an awesome idea. In the "backward mode" Autodiff 
 model, you perform your various computations, and then you tell one of the results 
@@ -540,7 +577,7 @@ public class AutodiffBackwardDemo {
 
 ```
 
-## 4.7 - Number model "Symbolic" expressions (and functions!)
+## 4.7 - Wrapper "Symbolic" expressions (and functions!)
 
 Symbolic computation is the jewel concept at the heart of brilliant environments 
 like Mathematica or WolframAlpha. Apparently, the way C or Java processes `float`
@@ -628,7 +665,7 @@ Beside evaluating the function on a point, many advanced features could be added
 solving equations such as `f(x)=0`, computing an integral, etc. An elegant 
 bridge from standard Java code to Mathematica-like processing!
 
-## 4.8 - Number model "Chebfun"
+## 4.8 - Wrapper "Chebfun"
 
 The previous section just shows how our plain old `double` data are promoted
 to symbolic functions `f(x)`. It happens that mathematicians have invented 
@@ -662,7 +699,9 @@ public class HelloChebfun {
         System.out.println(c);
     }
 }
+```
 
+```
 $ java -javaagent:cojac.jar="-Rsy" demo.HelloSymbolicExpressions
 Chebfun(degree:32 (effective:19)), [6.0, 5.98, 5.94, ... 3.003, 3.0], 
                               fft: [4.24, 1.45, 0.24 ... -4.4E-16]
