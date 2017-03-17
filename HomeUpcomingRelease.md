@@ -40,7 +40,8 @@
 
 Welcome to COJAC, a tool that leverages in new ways the arithmetic 
 capabilities of the Java programming language. The idea is summarized in 
-small demos on [YouTube](https://youtu.be/DqAFQfbWZOU?list=PLHLKWUtT0B7kNos1e48vKhFlGAXR1AAkF).
+small demos 
+on [YouTube](https://youtu.be/DqAFQfbWZOU?list=PLHLKWUtT0B7kNos1e48vKhFlGAXR1AAkF).
 
 If you need a definition for the acronym "COJAC", feel free to choose one of 
 following:
@@ -127,7 +128,8 @@ Any comment/feedback is welcome!
 
 The root idea behind COJAC was that it is definitely a pity that Java is not 
 able to signal integer overflows at runtime. Then we generalized the idea towards
-a full *numerical sniffer*, as discussed in this [article](http://drdobbs.com/testing/232601564).
+a full *numerical sniffer*, as discussed in 
+this [article](http://drdobbs.com/testing/232601564).
 
 COJAC is highly configurable, you can specify which operations are to be 
 watched, where it should avoid inspecting, and how you want COJAC to warn you about 
@@ -138,14 +140,25 @@ the problems.
 
 The COJAC sniffer tracks the following kinds of event:
 
- * *Integer overflow*: the result is out-of-bounds for a `long` or `int` operation (an arithmetic operation, not the bit-shift operations). Examples: `3*Integer.MAX_VALUE, Integer.MIN_VALUE/-1`
- * *Offending typecasting*: a value loses its essence after a type conversion. Examples: `(short) Long.MAX_VALUE, (int) Float.NaN`. We also detect loss
- of precision when converting int-to-float or long-to-double (since release v1.4.1). Example: `(float)Integer.MAX_VALUE`
- * *Absorption*:  adding/subtracting a non-zero floating point number (float or double) has no effect because the two operands have excessively different orders of magnitude. Examples: `(342.0 + 1.0E-43), (342.0 - 1.0E+43)`
- * *Cancellation*: two floating point numbers almost cancel each other after an addition or subtraction, so that the least significant bits (often noise) are promoted to highest significance. Example:  `(3.000001f - 3.0f)`
- * *Questionable comparisons*: two floating point numbers are being compared, but they are very close together. Example: `if (3.000001f >= 3.0f)...`
- * *Underflow*: the result of a division is so small that it gets rounded to zero. Example: `(2.5E-233 / 7.2E+233)`
- * *NaN or Infinite results*: an operations leads to NaN or Infinity, from finite non-NaN operands. Example: `Math.acos(1.00001)`
+ * *Integer overflow*: the result is out-of-bounds for a `long` or `int` 
+ operation (an arithmetic operation, not the bit-shift operations). 
+ Examples: `3*Integer.MAX_VALUE, Integer.MIN_VALUE/-1`
+ * *Offending typecasting*: a value loses its essence after a type conversion. 
+ Examples: `(short) Long.MAX_VALUE, (int) Float.NaN`. We also detect 
+ loss of precision when converting int-to-float or long-to-double (since 
+ release v1.4.1). Example: `(float)Integer.MAX_VALUE`
+ * *Absorption*:  adding/subtracting a non-zero floating point number (float or 
+ double) has no effect because the two operands have excessively different 
+ orders of magnitude. Examples: `(342.0 + 1.0E-43), (342.0 - 1.0E+43)`
+ * *Cancellation*: two floating point numbers almost cancel each other after 
+ an addition or subtraction, so that the least significant bits (often noise) 
+ are promoted to highest significance. Example:  `(3.000001f - 3.0f)`
+ * *Questionable comparisons*: two floating point numbers are being compared, 
+ but they are very close together. Example: `if (3.000001f >= 3.0f)...`
+ * *Underflow*: the result of a division is so small that it gets rounded to 
+ zero. Example: `(2.5E-233 / 7.2E+233)`
+ * *NaN or Infinite results*: an operations leads to NaN or Infinity, from 
+ finite non-NaN operands. Example: `Math.acos(1.00001)`
  
 Note that all these example expressions, when written verbatim in Java, 
 are evaluated at compile-time because they involve only literal values; so in 
@@ -155,7 +168,9 @@ that (uninteresting) case, the problems won't be detected by COJAC (see
 --------------------------------------------------
 ## 2.2 - Configuring what COJAC will detect
 
-COJAC offers a fine-grained configuration of what must be instrumented in the application; the options let you select which category (or even which bytecode instructions) to watch:
+COJAC offers a fine-grained configuration of what must be instrumented in the 
+application; the options let you select which category (or even which bytecode 
+instructions) to watch:
 
  * `-Ca` to activates all possible detectors (this is the default behaviour)
  * `-Cints` to watch the "int" operations: `IADD`,`IDIV`,`IINC`,`ISUB`,`IMUL`,`INEG`
@@ -230,7 +245,11 @@ You can  choose the way COJAC will inform you when a problem occurs:
 
  * `-Se`  Each problem will throw an `ArithmeticException`
 
- * `-Sk myMethod`   Each problem will invoke a method of your choice. The method must have that signature: `public static void myMethod(String opcodeName)` and you have to provide its complete qualified path, in the format `pkgA/myPkg/myClass/myMethod`.
+ * `-Sk myMethod`   Each problem will invoke a method of your choice. The 
+ method must have that 
+ signature: `public static void myMethod(String opcodeName)` 
+ and you have to provide its complete qualified path, in the 
+ format `pkgA/myPkg/myClass/myMethod`.
 
 You can also configure what information COJAC will give you. Use the `-Sd` 
 option to have the detailed stack trace for each warning. You can also use 
@@ -247,10 +266,10 @@ be finally synthesized (with occurrences count).
 --------------------------------------------------
 ## 2.5 - Instrumenting without executing
 
-Prehistoric versions of COJAC were able to create "offline" an instrumented version of the 
-application code (that can later be executed). We no longer provide this feature: 
-COJAC is designed to apply on-the-fly instrumentation, we advocate its use
-as a diagnostic-enabled java launching means. 
+Prehistoric versions of COJAC were able to create "offline" an instrumented 
+version of the application code (that can later be executed). We no longer 
+provide this feature: COJAC is designed to apply on-the-fly instrumentation, we 
+advocate its use as a diagnostic-enabled java launching means. 
 
 --------------------------------------------------
 ## 2.6 - Example
@@ -419,11 +438,11 @@ code; at runtime, COJAC will redirect the call to such methods
 towards the implementation inside the wrapper,
 thus giving the user code access to the "richer number" power.
 
-The magic methods are model-specific (see below), but every number wrapper will at least provide those two methods: 
+The magic methods are model-specific (see below), but every number wrapper will 
+at least provide those two methods: 
 ```java
 public static String COJAC_MAGIC_wrapperName();
 public static String COJAC_MAGIC_toString(double n); // internal representation
-  
 ```
 
 ## 4.2 - Wrapper "BigDecimal"
@@ -435,7 +454,8 @@ relies on `java.math.BigDecimal`.
 This wrapper is activated with the option `-Rb nDigits`, and it does not 
 provide additional magic methods.
 
-Isn't it a killing feature? Your code uses standard `float`/`double` and at runtime you decide to compute everything with 150 significant digits if you like!
+Isn't it a killing feature? Your code uses standard `float`/`double` and at 
+runtime you decide to compute everything with 150 significant digits if you like!
 
 Here is a small demo program. 
 
@@ -481,7 +501,6 @@ prompt> java -javaagent:cojac.jar="-Rb 30" HelloMrCojac
 3.141593653588793  3.14159365358879323921264313231
 ```
 
-
 Just for fun, let's show that we can also decrease the internal precision 
 down to only 2 significant digits:
 
@@ -496,13 +515,17 @@ prompt> java -javaagent:cojac.jar="-Rb 2" HelloMrCojac
 
 The traditional float/double types compute approximate results (due to possible 
 rounding), but they can give no information at all about how far we get from 
-the "true" mathematical result. The idea behind the *interval computation* technique of *reliable computing*  is to represent numbers with an interval that is guaranteed to hold the true result, thus keeping track of the possible error margin. 
+the "true" mathematical result. The idea behind the *interval computation* 
+technique of *reliable computing*  is to represent numbers with an interval 
+that is guaranteed to hold the true result, thus keeping track of the possible 
+error margin. 
 
 Our Interval wrapper is a toy realization of this technique. Internally, we emit
 a warning whenever the relative error of a number goes beyond a certain threshold 
 (that can be adjusted via an option).
 
-This wrapper is activated with the option `-Ri`. Two additional magic methods are defined for this model:
+This wrapper is activated with the option `-Ri`. Two additional magic methods 
+are defined for this model:
 ```java
 public static double COJAC_MAGIC_relativeError(double n);
 public static double COJAC_MAGIC_width(double n); // interval width max-min
@@ -674,7 +697,6 @@ We have walked a step further by introducing the concept of an "unknown". So it
 is also possible to define "symbolic functions" :
 
 ```
-
 public class HelloSymbolicFunctions {
     public static String COJAC_MAGIC_toString(double n) { return ""; }
     public static double COJAC_MAGIC_identityFct() { return 0; }
@@ -689,7 +711,6 @@ public class HelloSymbolicFunctions {
         System.out.println(c);
     }
 }
-
 ```
 
 Now `c` is no more a `double` value at all, it is an abstract function 
@@ -748,14 +769,14 @@ Chebfun(degree:32 (effective:19)), [6.0, 5.98, 5.94, ... 3.003, 3.0],
                               fft: [4.24, 1.45, 0.24 ... -4.4E-16]
 4.8
 NaN
-
 ```
 
 --------------------------------------------------
 # 5 - Detailed usage
 
 
-Here is the full manpage-like description of COJAC, as produced by the help argument (`java -javaagent:cojac.jar="-h"`): 
+Here is a manpage-like description of COJAC, as produced by the help 
+argument (`java -javaagent:cojac.jar="-h"`): 
 
 ```
 usage: java -javaagent:cojac.jar="[OPTIONS]" YourApp [appArgs]
@@ -830,7 +851,10 @@ This section discusses a couple of issues for the current version of Cojac.
 
 The sniffer part of COJAC is rather stable. Here are some limitations:
 
- * Of course a suspicious operation is not always the manifestation of a software defect. For instance, you can rely on integer overflows to compute a hash function, or maybe the cancellation phenomenon is not a problem because the floating point numbers you deal with do not suffer from imprecision.
+ * Of course a suspicious operation is not always the manifestation of a software 
+ defect. For instance, you can rely on integer overflows to compute a hash function, 
+ or maybe the cancellation phenomenon is not a problem because the floating point 
+ numbers you deal with do not suffer from imprecision.
 
  * That's inherent to the approach: compile-time expressions can't be processed: 
  don't complain that a "hello world" use case like
@@ -883,7 +907,7 @@ every Math.* operations with the required precision in the BigDecimal model.
 --------------------------------------------------
 ### Acknowledgements 
 
-Several Computer Science students from [HEIA-FR](https://www.heia-fr.ch) 
+Several Computer Science students (and professors) from [HEIA-FR](https://www.heia-fr.ch) 
 have been involved in some way in the COJAC project: 
 
 - Ruggiero Botteon and Diego Cavadini (for the very first pre-prototype)
@@ -892,7 +916,8 @@ have been involved in some way in the COJAC project:
 - Vincent Pasquier (for switching to the "Java agent" technology)
 - Luis Domingues (for improving the Valgrind cousin Cojac-grind)
 - Romain Monnard (without whom the "wrapping" would still be an unimplemented dream - many thanks!)
+- Prof. Richard Baltensperger (for patienlty explaining what is Chebfun and how it works)
 - Sylvain Julmy (for populating 3 "rich number" types)
 - Lucy Linder (for improving the whole, preparing the release on GitHub, design the first two videos, and more - many thanks!)
-- Valentin Gazzola (for adding new ways to modify the artithmetic behavior, including changing the rounding mode and forcing double to act like floats)
-- Rémi Badoud (for adding a mode where we rebuild genuine symbolic expressions that we can symbolically simplify, and abstract functions that can be stored either symbolically or like Matlab's Chebfun; and also for adding a Delta-Debugging infrastructure to COJAC)
+- Valentin Gazzola (for adding new ways to modify the artithmetic behavior, eg rounding mode changing and double-as-float)
+- Rémi Badoud (for working on the Symbolic+Chebfun wrappers, and on the Delta-Debugging infrastructure)
