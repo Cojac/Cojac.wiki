@@ -12,12 +12,13 @@
 2. [COJAC: the numerical sniffer](home#2---cojac-the-numerical-sniffer)  
     2.1. [What COJAC considers suspicious](home#21---what-cojac-considers-suspicious)  
     2.2 [Configuring what COJAC will detect](home#22---configuring-what-cojac-will-detect)    
-    3.3 [Configuring how COJAC will signal the detected problems](home#23---configuring-how-cojac-will-signal-the-detected-problems)      
-    3.4. [Instrumenting without executing](home#24---instrumenting-without-executing)    
-    3.5. [Example](home#25---example)    
-    3.6. [JMX feature](home#26---jmx-feature)
+    2.3 [Configuring how COJAC will signal the detected problems](home#23---configuring-how-cojac-will-signal-the-detected-problems)      
+    2.4 [Configuring where COJAC will be applied](home#24---configuring-where-cojac-will-be-applied)      
+    2.5. [Instrumenting without executing](home#25---instrumenting-without-executing)    
+    2.6. [Example](home#26---example)    
+    2.7. [JMX feature](home#27---jmx-feature)
   
-3. [COJAC: the numerical sniffer](home#3---cojac-the-arithmetic-behavior-toolkit)  
+3. [COJAC: the arithmetic behavior toolkit ](home#3---cojac-the-arithmetic-behavior-toolkit)  
 
 4. [COJAC: the enriching wrapper](home#4---cojac-the-enriching-wrapper)  
     4.1. [Our wrapping mechanism](home#41---our-wrapping-mechanism)  
@@ -164,11 +165,17 @@ COJAC offers a fine-grained configuration of what must be instrumented in the ap
  * `-Ccasts`  to watch the typecasting operations: `L2I`,`I2S`,`I2C`,`I2B`,`D2F`,`D2I`,`D2L`,`F2I`,`F2L`
  * `-Cmath`  to watch the invocations of java.lang.Math methods, like `Math.sqrt` etc.
 
+--------------------------------------------------
+## 2.3 - Configuring where COJAC will be applied
+
 COJAC instruments the code everywhere, except in classes from the standard library 
 (`java.*`, `javax.*`, ...), and possibly what has been requested to be skipped 
-with one of the mechanisms described below.
+with one of the mechanisms described below. Alternatively, there is an experimental
+option when you want to explicitly limit the scope of instrumentation to particular
+portions of your source code.
 
-### 2.2.1 - Excluding some code with -b option
+
+### 2.3.1 - Excluding some code with -b option
 
 One way of preventing the instrumentation of a class is to use the `-Xb` 
 bypass option : 
@@ -179,7 +186,7 @@ java -javaagent:cojac.jar="-Xb ch.eif.;com.foo.Bar"
 This will discard the instrumentation of any class whose fully qualified name
 starts with "ch.eif." or "com.foo.Bar". 
 
-### 2.2.2 - Excluding some code with annotations
+### 2.3.2 - Excluding some code with annotations
 
 It is possible to exclude particular classes or methods with an annotation
 in the source code. The only requirement is to add the following interface
@@ -195,8 +202,23 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
 The annotation is to be placed just before the class or method definition; 
 its scope is local.
 
+### 2.3.3 - Instrumenting in selected parts only
+
+As an example of this experimental feature, here is how you can specify that 
+you want to restrict the scope of COJAC to two classes, the complete class Foo, 
+and part of the class Bar (the whole method fct(), plus lines 1 to 25, plus lines 
+34 and 99, plus bytecode instructions 22 to 27 and instruction 100:
+
+    `-Oi com.pkg.Foo{fct()I,1-25,34,99_22-27,100};com.pkg.bar`
+
+Another experimental feature (well, the everything in COJAC is experimental, right?)
+is to handle XML files as a means to represent what COJAC changes. An option can 
+generate such a file, another option can read such a (possibly modified) file to 
+drive the instrumentation. We used that mechanism for our Delta-Debugging 
+experiments.
+
 --------------------------------------------------
-## 2.3 - Configuring how COJAC will signal the detected problems
+## 2.4 - Configuring how COJAC will signal the detected problems
 
 You can  choose the way COJAC will inform you when a problem occurs: 
 
@@ -223,7 +245,7 @@ be finally synthesized (with occurrences count).
 
 
 --------------------------------------------------
-## 2.4 - Instrumenting without executing
+## 2.5 - Instrumenting without executing
 
 Prehistoric versions of COJAC were able to create "offline" an instrumented version of the 
 application code (that can later be executed). We no longer provide this feature: 
@@ -231,7 +253,7 @@ COJAC is designed to apply on-the-fly instrumentation, we advocate its use
 as a diagnostic-enabled java launching means. 
 
 --------------------------------------------------
-## 2.5 - Example
+## 2.6 - Example
 
 Here is a small example of what COJAC can do. Let's take a simple class like that: 
 
@@ -270,7 +292,7 @@ the source code (so that in an Eclipse console for instance, you can easily
 get redirected to the edited file).
 
 --------------------------------------------------
-## 2.6 - JMX feature
+## 2.7 - JMX feature
 
 COJAC gives the developer access to detection management through JMX. 
 The management interface is the following:
@@ -336,7 +358,7 @@ Delta-Debugging infrastructure. Ask us if you are interested, or have a look at
 the source code of class `com.github.cojac.deltadebugging.App`.
 
 By the way, just for fun, we have extended the idea of choosing the actual precision
-of `double`, so that it is not a binary choice, but you can choose any number of
+of `double`, so that it is not a binary choice as you can choose any number of
 significant bits up to 64. 
 
 --------------------------------------------------
