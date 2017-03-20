@@ -196,10 +196,9 @@ portions of your source code.
 ### 2.3.1 - Excluding some code with -b option
 
 One way of preventing the instrumentation of a class is to use the `-Xb` 
-bypass option : 
-```
-java -javaagent:cojac.jar="-Xb ch.eif.;com.foo.Bar"
-```
+bypass option :  
+  `java -javaagent:cojac.jar="-Xb ch.eif.;com.foo.Bar"`
+
 
 This will discard the instrumentation of any class whose fully qualified name
 starts with "ch.eif." or "com.foo.Bar". 
@@ -762,7 +761,7 @@ Chebfun(degree:32 (effective:19)), [6.0, 5.98, 5.94, ... 3.003, 3.0],
 
 
 Here is a manpage-like description of COJAC, as produced by the help 
-argument (`java -javaagent:cojac.jar="-h"`): 
+option. 
 
 ```
 usage: java -javaagent:cojac.jar="[OPTIONS]" YourApp [appArgs]
