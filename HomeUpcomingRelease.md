@@ -1,6 +1,6 @@
 <p align="center">
 <img src="https://github.com/Cojac/Cojac/wiki/images/logo-cojac-512.png"
-   width=256" />
+   width=196" />
 <h1 align="center">********** User Guide **********</h1>
 </p>
 
@@ -65,9 +65,9 @@ stable and efficient (but can't handle constant expressions evaluated at compile
 
 - a collection of **_new arithmetic behaviors_** that mimic well-known tricks
 used to increase the confidence against numerical instabilities. This includes: 
-computing as if every `double` was declared as a `float`, changing the 
-default rounding mode, or inverse the result of comparisons when the operands are
-very close together.
+computing as if every `double` were declared as a `float`, changing the 
+default rounding mode, or inversing the result of comparisons on operands very 
+close together.
 
 - an **_"enriching wrapper"_** that automatically converts every float/double data 
 into richer number types, so that you can experiment, at a very low programming cost,
@@ -621,7 +621,7 @@ happy to give you the corresponding partial derivative.
 
 Here is a small demo. 
 
-```
+```java
 public class AutodiffBackwardDemo {
     public static void   COJAC_MAGIC_computePartialDerivatives(double a) {}
     public static double COJAC_MAGIC_partialDerivativeIn(double a) { return 0;}
@@ -662,7 +662,7 @@ embed simplification rules that apply only at the symbolic level.
 Here is an example. Normally in Java, the computation of `c` is applied 
 numerically, and in this particular case there will be a tiny rounding error: 
 
-```
+```java
 public class HelloSymbolicExpressions {
     public static String COJAC_MAGIC_toString(double n) { return "-"; }
     
@@ -707,7 +707,7 @@ Kahan summation.
 We have walked a step further by introducing the concept of an "unknown". So it
 is also possible to define "symbolic functions" :
 
-```
+```java
 public class HelloSymbolicFunctions {
     public static String COJAC_MAGIC_toString(double n) { return ""; }
     public static double COJAC_MAGIC_identityFct() { return 0; }
@@ -719,7 +719,6 @@ public class HelloSymbolicFunctions {
         double c = b * (a / (a - x));
         System.out.println(COJAC_MAGIC_toString(c));
         System.out.println(COJAC_MAGIC_evaluateAt(c, 5.0));
-        System.out.println(c);
     }
 }
 ```
@@ -731,7 +730,6 @@ Now `c` is no more a `double` value at all, it is an abstract function
 $ java -javaagent:cojac.jar="-Rsymb" demo.HelloSymbolicFunctions
 MUL(ADD(3.0,1.0),DIV(3.0,SUB(3.0,x)))
 -6.0
-NaN
 ```
 
 Beside evaluating the function on a point, many advanced features could be added: 
@@ -756,7 +754,7 @@ breakthrough in that it shows how existing code that uses simple `double`
 numbers can be leveraged to be manipulated in a completely new world where
 we have smart math weapons. All this by the magic of a runtime option!
 
-```
+```java
 public class HelloChebfun {
     public static String COJAC_MAGIC_toString(double n) { return ""; }
     public static double COJAC_MAGIC_identityFct() { return 0.5; }
@@ -769,7 +767,6 @@ public class HelloChebfun {
         double c = b * (a / (a - x));
         System.out.println(COJAC_MAGIC_toString(c));
         System.out.println(COJAC_MAGIC_evaluateAt(c, 0.5));
-        System.out.println(c);
     }
 }
 ```
@@ -779,7 +776,6 @@ $ java -javaagent:cojac.jar="-Rcheb" demo.HelloChebfun
 Chebfun(degree:32 (effective:19)), [6.0, 5.98, 5.94, ... 3.003, 3.0], 
                               fft: [4.24, 1.45, 0.24 ... -4.4E-16]
 4.8
-NaN
 ```
 
 --------------------------------------------------
