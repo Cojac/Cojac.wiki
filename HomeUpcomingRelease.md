@@ -129,12 +129,12 @@ Any comment/feedback is welcome!
 --------------------------------------------------
 # 2 - COJAC: the numerical sniffer
 
-The root idea behind COJAC was that it is definitely a pity that Java is not 
-able to signal integer overflows at runtime. Then we generalized the idea towards
-a full *numerical sniffer*, as discussed in 
+Originally, the root idea behind COJAC was a sigh: it is definitely a pity that 
+Java is not able to signal integer overflows at runtime. Soon afterwards we 
+generalized the idea towards a full *numerical sniffer*, as discussed in 
 this [article](http://drdobbs.com/testing/232601564).
 
-COJAC is highly configurable, you can specify which operations are to be 
+The COJAC sniffer is highly configurable, you can specify which operations are to be 
 watched, where it should avoid inspecting, and how you want COJAC to warn you about 
 the problems. 
 
@@ -229,7 +229,7 @@ and part of the class Bar (the whole method fct(), plus lines 1 to 25, plus line
 
     `-Only com.pkg.Foo{fct()I,1-25,34,99_22-27,100};com.pkg.bar`
 
-Another experimental feature (well, the everything in COJAC is experimental, right?)
+Another experimental feature (well, everything in COJAC is experimental, right?)
 is to handle XML files as a means to represent what COJAC changes. An option can 
 generate such a file, another option can read such a (possibly modified) file to 
 drive the instrumentation. We used that mechanism for our Delta-Debugging 
@@ -659,42 +659,50 @@ COJAC is able to rebuild the full expression trees at runtime. It could be the
 starting point of amazing features, and we illustrate this by showing how to 
 embed simplification rules that apply only at the symbolic level.
 
-Here is an example.
+Here is an example. Normally in Java, the computation of `c` is applied 
+numerically, and in this particular case there will be a tiny rounding error: 
 
 ```
-public class HelloSymbolic {
-    public static String COJAC_MAGIC_toString(double n) { return ""; }
+public class HelloSymbolicExpressions {
+    public static String COJAC_MAGIC_toString(double n) { return "-"; }
+    
+    static float sum(float[] t) {
+        float r=0.0f;
+        for(float e:t) r += e;
+        return r;
+    }
 
     public static void main(String[] args) {
         double a = 3.1, b = a - 0.1;
         double c = b * (a / (a - 0.1));
         System.out.println(c);
         System.out.println(COJAC_MAGIC_toString(c));
+        float[] t={23.0f, 0.0000008f, 0.0000009f};
+        System.out.println(sum(t));
     }
 }
-```
 
-Normally in Java, the computation of `c` is applied numerically, and in this
-particular case there will be a tiny rounding error: 
-
-```
-$ java demo.HelloSymbolicExpressions
+$ java demo.HelloSymbolic
 3.1000000000000005
-
+-
+23.0
 ```
 
 Just activate the "Symbolic" wrapper to radically change the way the computation 
 is done: 
 
 ```
-$ java -javaagent:cojac.jar="-Rsymb" demo.HelloSymbolicExpressions
+$ java -javaagent:cojac.jar="-Rsymb" demo.HelloSymbolic
 3.1
 MUL(SUB(3.1,0.1),DIV(3.1,SUB(3.1,0.1)))
+23.000002
 ```
 
 You can see how the `double c` is indeed stored internally; it is only when 
 trying to output the result that it gets evaluated, 
-here applying the simplification rule `F*(E/F)==E`
+here applying the simplification rule `F*(E/F)==E`. And for the sum, in fact 
+COJAC has indeed changed the algorithm, by reordering the terms and applying
+Kahan summation.
 
 We have walked a step further by introducing the concept of an "unknown". So it
 is also possible to define "symbolic functions" :
@@ -720,7 +728,7 @@ Now `c` is no more a `double` value at all, it is an abstract function
 `f(x)`. 
 
 ```
-$ java -javaagent:cojac.jar="-Rsymb" demo.HelloSymbolicExpressions
+$ java -javaagent:cojac.jar="-Rsymb" demo.HelloSymbolicFunctions
 MUL(ADD(3.0,1.0),DIV(3.0,SUB(3.0,x)))
 -6.0
 NaN
@@ -767,7 +775,7 @@ public class HelloChebfun {
 ```
 
 ```
-$ java -javaagent:cojac.jar="-Rsymb" demo.HelloSymbolicExpressions
+$ java -javaagent:cojac.jar="-Rcheb" demo.HelloChebfun
 Chebfun(degree:32 (effective:19)), [6.0, 5.98, 5.94, ... 3.003, 3.0], 
                               fft: [4.24, 1.45, 0.24 ... -4.4E-16]
 4.8
