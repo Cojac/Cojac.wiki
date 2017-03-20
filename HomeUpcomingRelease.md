@@ -225,9 +225,8 @@ its scope is local.
 As an example of this experimental feature, here is how you can specify that 
 you want to restrict the scope of COJAC to two classes, the complete class Foo, 
 and part of the class Bar (the whole method fct(), plus lines 1 to 25, plus lines 
-34 and 99, plus bytecode instructions 22 to 27 and instruction 100:
-
-    `-Only com.pkg.Foo{fct()I,1-25,34,99_22-27,100};com.pkg.bar`
+34 and 99, plus bytecode instructions 22 to 27 and instruction 100:  
+  `-Only com.pkg.Foo{fct()I,1-25,34,99_22-27,100};com.pkg.bar`
 
 Another experimental feature (well, everything in COJAC is experimental, right?)
 is to handle XML files as a means to represent what COJAC changes. An option can 
