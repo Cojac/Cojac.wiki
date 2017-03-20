@@ -463,25 +463,21 @@ runtime you decide to compute everything with 150 significant digits if you like
 Here is a small demo program. 
 
 ```java
-public class HelloMrCojac {  
-  public static String COJAC_MAGIC_toString(double n) { return ""; }
+public class HelloBigDecimal {
+    static double mullerRecurrence(int n) {
+        double[] u = new double[n+1];
+        u[0] = +2.0; 
+        u[1] = -4.0;
+        for(int i=2; i<=n; i++)
+          u[i] = 111 - 1130/u[i-1] + 3000/(u[i-1]*u[i-2]);
+        return u[n];
+      }
+
   public static void main(String[] args) {
-    double p1=approxPi(10);
-    double p2=approxPi(1000);
-    double p3=approxPi(1000000);
-    System.out.println(p1+" "+COJAC_MAGIC_toString(p1));
-    System.out.println(p2+" "+COJAC_MAGIC_toString(p2));
-    System.out.println(p3+" "+COJAC_MAGIC_toString(p3));
-  }
-  public static double approxPi(long m) {
-    double r = 1.0, dm, dp, k;
-    for (long i=2; i<=m; i=i+2) {
-      k = 2*i;
-      dm = 1.0/(k-1);
-      dp = 1.0/(k+1);
-      r  = r - dm + dp;
-    }
-    return 4*r;
+      double m = mullerRecurrence(20);
+      double r = 6.04;
+      System.out.println(m);
+      System.out.println("... should be: ~ "+r);
   }
 }
 ```
