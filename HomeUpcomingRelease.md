@@ -583,6 +583,7 @@ public class AutoDiffForward {
     System.out.println("f(2):  "+y);
     System.out.println("f'(2): "+COJAC_MAGIC_derivative(y));
   }
+}
 
 $ java -javaagent:cojac.jar="-Ra" AutoDiffForward
 f(x):  21.0
@@ -609,12 +610,10 @@ public class AutodiffBackwardDemo {
     }
 
     public static void main(String[] args) {
-        double r, x, y;
-        x=2.0; y=3.0; 
+        double r, x=2.0, y=3.0;
         r=somePolynomial(x, y);
         System.out.println("f(x,y): "+r);
         COJAC_MAGIC_computePartialDerivatives(r);
-        
         System.out.println("df/dx: "+COJAC_MAGIC_partialDerivativeIn(x));
         System.out.println("df/dy: "+COJAC_MAGIC_partialDerivativeIn(y));
     }
