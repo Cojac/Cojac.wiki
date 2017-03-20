@@ -486,33 +486,23 @@ public class HelloMrCojac {
 }
 ```
 
-A normal run will produce that output: 
+Compare those executions (standard doubles, 3-digits BigDecimals, 50-digit 
+BigDecimals): 
 
 ```
-prompt> java HelloMrCojac
-3.232315809405594
-3.1425916543395442
-3.1415936535887745
+$ java demo.HelloBigDecimal
+99.8985692661829
+... should be: ~ 6.04
+
+$ java -javaagent:cojac.jar="-Rb 3" demo.HelloBigDecimal
+100.0
+... should be: ~ 6.04
+
+$ java -javaagent:cojac.jar="-Rb 50" demo.HelloBigDecimal
+6.036031881081857
+... should be: ~ 6.04
 ```
 
-Now, let's compute with twice as much significant digits:
-
-```
-prompt> java -javaagent:cojac.jar="-Rb 30" HelloMrCojac
-3.2323158094055926 3.23231580940559268732643345647
-3.142591654339543  3.14259165433954305090112773730
-3.141593653588793  3.14159365358879323921264313231
-```
-
-Just for fun, let's show that we can also decrease the internal precision 
-down to only 2 significant digits:
-
-```
-prompt> java -javaagent:cojac.jar="-Rb 2" HelloMrCojac
-3.3 3.3
-3.3 3.3
-3.3 3.3
-```
 
 ## 4.3 - Wrapper "Interval computation"
 
@@ -608,8 +598,6 @@ prompt> java -javaagent:cojac.jar="-Ra" AutoDiffForward
 f(x):  21.0
 f'(x): 16.0
 ```
-
-As you can check, the results are those expected!
 
 ## 4.6 - Wrapper "Automatic differentiation" ("backward" mode)
 
