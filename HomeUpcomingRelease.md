@@ -224,7 +224,7 @@ you want to restrict the scope of COJAC to two classes, the complete class Foo,
 and part of the class Bar (the whole method fct(), plus lines 1 to 25, plus lines 
 34 and 99, plus bytecode instructions 22 to 27 and instruction 100:
 
-    `-Oi com.pkg.Foo{fct()I,1-25,34,99_22-27,100};com.pkg.bar`
+    `-Only com.pkg.Foo{fct()I,1-25,34,99_22-27,100};com.pkg.bar`
 
 Another experimental feature (well, the everything in COJAC is experimental, right?)
 is to handle XML files as a means to represent what COJAC changes. An option can 
@@ -376,9 +376,9 @@ We have reproduced the experiment with COJAC, equipping it with a general
 Delta-Debugging infrastructure. Ask us if you are interested, or have a look at 
 the source code of class `com.github.cojac.deltadebugging.App`.
 
-By the way, just for fun, we have extended the idea of choosing the actual precision
-of `double`, so that it is not a binary choice as you can choose any number of
-significant bits up to 64. 
+By the way, just for fun, we have extended the idea of choosing the actual precision, 
+so that it is no more a binary choice: you can choose any number of
+significant bits up to 52 (if under 23 it will apply on `float` too).
 
 --------------------------------------------------
 ## 3.2 - "Rounding-mode" behavior
@@ -393,10 +393,10 @@ you can now specify ROUND-UP, ROUND-DOWN, or ROUND-TOWARDS-ZERO
 
 * a more naive/sloppy realization in pure Java consists in simulating another 
 rounding mode by simply adding an ulp in the corresponding direction. You have 
-the choice between ROUND-UP, ROUND-DOWN, or ROUND-RANDOMLY
+the choice between ROUND-UP, ROUND-DOWN, or ROUND-RANDOMLY.
 
 --------------------------------------------------
-## 3.2 - "Epsilon-fuzzer" behavior
+## 3.3 - "Epsilon-fuzzer" behavior
 
 In this mode, the comparison operators like `<` or `>=` are redefined so that
 the relation is reversed when the two operands are too close together. 
@@ -684,7 +684,7 @@ Just activate the "Symbolic" wrapper to radically change the way the computation
 is done: 
 
 ```
-$ java -javaagent:cojac.jar="-Rsy" demo.HelloSymbolicExpressions
+$ java -javaagent:cojac.jar="-Rsymb" demo.HelloSymbolicExpressions
 3.1
 MUL(SUB(3.1,0.1),DIV(3.1,SUB(3.1,0.1)))
 ```
@@ -717,7 +717,7 @@ Now `c` is no more a `double` value at all, it is an abstract function
 `f(x)`. 
 
 ```
-$ java -javaagent:cojac.jar="-Rsy" demo.HelloSymbolicExpressions
+$ java -javaagent:cojac.jar="-Rsymb" demo.HelloSymbolicExpressions
 MUL(ADD(3.0,1.0),DIV(3.0,SUB(3.0,x)))
 -6.0
 NaN
@@ -764,7 +764,7 @@ public class HelloChebfun {
 ```
 
 ```
-$ java -javaagent:cojac.jar="-Rsy" demo.HelloSymbolicExpressions
+$ java -javaagent:cojac.jar="-Rsymb" demo.HelloSymbolicExpressions
 Chebfun(degree:32 (effective:19)), [6.0, 5.98, 5.94, ... 3.003, 3.0], 
                               fft: [4.24, 1.45, 0.24 ... -4.4E-16]
 4.8
@@ -780,66 +780,98 @@ argument (`java -javaagent:cojac.jar="-h"`):
 
 ```
 usage: java -javaagent:cojac.jar="[OPTIONS]" YourApp [appArgs]
-            (version 1.4 - 2015 Oct 21)
+            (version 1.5.0 - 2017 Mar 19)
 
-Two nice tools to enrich Java arithmetic capabilities, on-the-fly:
+Nice tools to enrich Java arithmetic capabilities, on-the-fly:
 - Numerical Problem Sniffer: detects and signals arithmetic poisons like integer
-  overflows, smearing and catastrophic cancellation, NaN or infinite results.
-- Enriching Wrapper for float/double: wraps every double/float in richer objects. 
-  Current models include BigDecimal (you choose the precision), interval computation,
-  discrete stochastic arithmetic, and even automatic differentiation.
-```
-```
+overflows, aborption, catastrophic cancellation, NaN or infinite results.
+- New float/double behaviors: double-as-floats, change rounding mode... Some
+known tricks to track possible numerical instabilities.
+- Enriching Wrapper for float/double: wraps every double/float in richer
+objects. Current models include BigDecimal (you choose the precision!), interval
+computation, automatic differentiation, symbolic processing, chebfun and more.
 ----------------- OPTIONS -----------------
- -Ca,--all                   Sniff everywhere (this is the default behavior)
- -Ccasts                     Sniff in casts opcodes
- -Cdoubles                   Sniff in doubles opcodes
- -Cfloats                    Sniff in floats opcodes
- -Cints                      Sniff in ints opcodes
- -Clongs                     Sniff in longs opcodes
- -Cmath                      Sniff in (Strict)Math.xyz() methods
- -Cn,--none                  Don't sniff at all
- -Copcodes <arg>             Sniff in those (comma separated) opcodes; eg:
-                             iadd,idiv,iinc,isub,imul,ineg,ladd,lsub,lmul,ldiv,l
-                             neg,dadd,dsub,dmul,ddiv,drem,dcmp,fadd,fsub,fmul,fd
-                             iv,frem,fcmp,l2i,i2s,i2c,i2b,d2f,d2i,d2l,f2i,f2l
- -h,--help                   Print the help of the program and exit
- -jmxenable                  Enable JMX feature
- -jmxhost <host>             Set remote JMX connection host (default: localhost)
- -jmxname <MBean-id>         Set remote MBean name (default: COJAC)
- -jmxport <port>             Set remote JMX connection port (default: 5017)
- -R_noUnstableComparisons    Disable unstability checks in comparisons, for the
-                             Interval or Stochastic wrappers
- -R_unstableAt <epsilon>     Relative precision considered unstable, for
-                             Interval/Stochastic wrappers (default 0.00001)
- -Ra,--autodiff              Use automatic differentiation wrapping
- -Rb,--bigdecimal <digits>   Use BigDecimal wrapping with a certain precision
-                             (number of digits).
-                             Example: -Rb 100 will wrap with
-                             100-significant-digit BigDecimals
- -Ri,--interval              Use interval computation wrapping
- -Rs,--stochastic            Use discrete stochastic arithmetic wrapping
- -Sc,--console               Signal problems with console messages to stderr
-                             (default signaling policy)
- -Sd,--detailed              Log the full stack trace (combined with -Cc or -Cl)
- -Se,--exception             Signal problems by throwing an ArithmeticException
- -Sk,--callback <meth>       Signal problems by calling a user-supplied method
-                             matching this signature:
-                             ...public static void f(String msg)
-                             (Give a fully qualified identifier in the form:
-                             pkgA/myPkg/myClass/myMethod)
- -Sl,--logfile <path>        Signal problems by writing to a log file.
-                             Default filename is: COJAC_Report.log.
- -v,--verbose                Display some internal traces
- -Xb,--bypass <prefixes>     Bypass classes starting with one of these prefixes
-                             (semi-colon separated list).
-                             Example: -Xb foo;bar.util
-                             will skip classes with name foo* or bar.util*
- -Xf,--filter                Report each problem only once per faulty line
- -Xs,--summary               Print runtime statistics
- -Xt,--stats                 Print instrumentation statistics
+ -Bdaf              Use doubles as if they were single-precision floats
+ -Bdai              Hijack doubles as low-precision intervals
+ -Bddread <file>    Read an XML file to tune how an ArithmeticBehavior behaves
+                    (used for Delta-Debugging)
+ -Bddwrite <file>   Write the located effect of an ArithmeticBehavior to an XML
+                    file (used for Delta-Debugging)
+ -Beroundd          Emulate "round" (Biased) randomly
+ -Beroundu          Emulate "round" (biased) up
+ -Bfuz              toggles CMP results for operands too close together
+ -Bnroundd          Change the CPU's rounding mode toward minus infinity
+ -Bnroundu          Change the CPU's rounding mode toward plus infinity
+ -Bnroundz          Change the CPU's rounding mode toward zero
+ -Bpr <nbOfBits>    limit the precision of a double's mantissa.Example: -Bpr 8
+                    emulates eight-significant bits floats and doubles
+ -Ca                Sniff everywhere (this is the default behavior)
+ -Ccasts            Sniff in casts opcodes
+ -Cdoubles          Sniff in doubles opcodes
+ -Cfloats           Sniff in floats opcodes
+ -Cints             Sniff in ints opcodes
+ -Clongs            Sniff in longs opcodes
+ -Cmath             Sniff in (Strict)Math.xyz() methods
+ -Cn                Don't sniff at all
+ -Copcodes <arg>    Sniff in those (comma separated) opcodes; eg:
+                    iadd,idiv,iinc,isub,imul,ineg,ladd,lsub,lmul,ldiv,lneg,dadd,
+                    dsub,dmul,ddiv,drem,dcmp,fadd,fsub,fmul,fdiv,frem,fcmp,l2i,i
+                    2s,i2c,i2b,d2f,d2i,d2l,f2i,f2l,i2f,l2d
+ -h,--help          Print the help of the program and exit
+ -jmxenable         Enable JMX feature
+ -jmxhost <host>    Set remote JMX connection host (default: localhost)
+ -jmxname <ID>      Set remote MBean name (default: COJAC)
+ -jmxport <port>    Set remote JMX connection port (default: 5017)
+ -Only <code>       Select precisely which portions of code will be
+                    instrumented. The syntax is sketched in this example: -Only
+                    "pkg.Foo{m1(II)I,m3(),1,12,112,25};pkg.Bar{10-354}" Will
+                    instrument fully methods m1(II)I, m3() and lines
+                    [1,12,112,25] from Class pkg.Foo and lines 10 to 354
+                    (inclusive) from Class pkg.Bar
+ -Ra                Use automatic differentiation (forward mode) wrapping
+ -Rab               Use automatic differentiation (backward mode) wrapping
+ -Rb <digits>       Use BigDecimal wrapping with arbitrarily high
+                    precision.Example: -Rb 100 will wrap with
+                    100-significant-digit BigDecimals
+ -Rcheb             Use chefun wrapping
+ -Rddread <file>    Read an XML file to tune how the Wrapper behaves (used for
+                    Delta-Debugging)
+ -Rddwrite <file>   Write the located effect of the Wrapper to an XML file (used
+                    for Delta-Debugging)
+ -Ri                Use interval computation wrapping
+ -RnoUnstableCmp    Disable unstability checks in comparisons, for the Interval
+                    or Stochastic wrappers
+ -Rs                Use discrete stochastic arithmetic wrapping
+ -Rsymb             Use symbolic wrapping
+ -RunstableAt <e>   Relative precision considered unstable, for
+                    Interval/Stochastic wrappers (default 0.00001)
+ -Sc                Signal problems with console messages to stderr (default
+                    signaling policy)
+ -Sd                Log the full stack trace (combined with -Cc or -Cl)
+ -Se                Signal problems by throwing an ArithmeticException
+ -Sk <meth>         Signal problems by calling a user-supplied method matching
+                    this signature:...public static void f(String msg)
+                    (Give a fully qualified identifier in the form:
+                    pkgA/myPkg/myClass/myMethod)
+ -Sl <file>         Signal problems by writing to a log file.
+                    Default filename is: COJAC_Report.log.
+ -v,--verbose       Display some internal traces
+ -W <class>         Select the wrapper (not for regular users!).
+                    Example: -W cojac.WrapperBasic will use
+                    com.github.cojac.models.wrappers.WrapperBasic
+ -Wd <class>        Select the double container (not for regular users!).
+                    Example: -Wd cojac.MyDouble will use
+                    com.github.cojac.models.wrappers.MyDouble
+ -Wf <class>        Select the float container. See Wd
+ -Xb <prefixes>     Bypass classes starting with one of these prefixes
+                    (semi-colon separated list).
+                    Example: -Xb foo;bar.util
+                    will skip classes with name foo* or bar.util*
+ -Xf                Report each problem only once per faulty line
+ -Xs                Print runtime statistics
+ -Xt                Print instrumentation statistics
 
-------> https://github.com/Cojac/Cojac <------ 
+------> https://github.com/Cojac/Cojac <------
 ```
 
 --------------------------------------------------
