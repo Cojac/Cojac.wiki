@@ -5,33 +5,36 @@
 </p>
 
 1. [Introduction](home#1---introduction)  
-    1.1. [Overview](home#11---overview)  
-    1.2. [Launching an application with COJAC](home#12---launching-an-application-with-cojac)  
-    1.3. [Links and notes](home#13---links-and-notes)
+    1.1 [Overview](home#11---overview)  
+    1.2 [Launching an application with COJAC](home#12---launching-an-application-with-cojac)  
+    1.3 [Links and notes](home#13---links-and-notes)
   
 2. [COJAC: the numerical sniffer](home#2---cojac-the-numerical-sniffer)  
-    2.1. [What COJAC considers suspicious](home#21---what-cojac-considers-suspicious)  
+    2.1 [What COJAC considers suspicious](home#21---what-cojac-considers-suspicious)  
     2.2 [Configuring what COJAC will detect](home#22---configuring-what-cojac-will-detect)    
     2.3 [Configuring how COJAC will signal the detected problems](home#23---configuring-how-cojac-will-signal-the-detected-problems)      
     2.4 [Configuring where COJAC will be applied](home#24---configuring-where-cojac-will-be-applied)      
-    2.5. [Instrumenting without executing](home#25---instrumenting-without-executing)    
-    2.6. [Example](home#26---example)    
-    2.7. [JMX feature](home#27---jmx-feature)
+    2.5 [Instrumenting without executing](home#25---instrumenting-without-executing)    
+    2.6 [Example](home#26---example)    
+    2.7 [JMX feature](home#27---jmx-feature)
   
 3. [COJAC: the arithmetic behavior toolkit ](home#3---cojac-the-arithmetic-behavior-toolkit)  
+    3.1 ["Double-as-float" behavior](home#31---double-as-float-behavior)  
+    3.2 ["Rounding mode" behavior](home#22---rounding-mode-behavior)    
+    3.3 ["Epsilon-fuzzer" behavior](home#23---epsilon-fuzzer-behavior)      
 
 4. [COJAC: the enriching wrapper](home#4---cojac-the-enriching-wrapper)  
-    4.1. [Our wrapping mechanism](home#41---our-wrapping-mechanism)  
-    4.2. [Wrapper "BigDecimal"](home#42---wrapper-bigdecimal)  
-    4.3. [Wrapper "Interval computation"](home#43---wrapper-interval-computation)  
-    4.4. [Wrapper "Discrete stochastic arithmetic"](home#44---wrapper-discrete-stochastic-arithmetic)  
-    4.5. [Wrapper "Automatic differentiation"](home#45---wrapper-automatic-differentiation)
+    4.1 [Our wrapping mechanism](home#41---our-wrapping-mechanism)  
+    4.2 [Wrapper "BigDecimal"](home#42---wrapper-bigdecimal)  
+    4.3 [Wrapper "Interval computation"](home#43---wrapper-interval-computation)  
+    4.4 [Wrapper "Discrete stochastic arithmetic"](home#44---wrapper-discrete-stochastic-arithmetic)  
+    4.5 [Wrapper "Automatic differentiation"](home#45---wrapper-automatic-differentiation)
 
 5. [Detailed usage](home#5---detailed-usage)  
 
 6. [Limitations and known issues](home#6---limitations-and-known-issues)    
-    6.1. [Issues with the sniffer](home#61---issues-with-the-sniffer)  
-    6.2. [Issues with the wrapper](home#62---issues-with-the-wrapper)
+    6.1 [Issues with the sniffer](home#61---issues-with-the-sniffer)  
+    6.2 [Issues with the wrapper](home#62---issues-with-the-wrapper)
 
 7. [And now...](home#7---and-now)  
 
@@ -571,7 +574,7 @@ This wrapper is activated with the option `-Ra`.
 Here are the magic methods that are provided:
 
 ```java
-public static double asDerivativeVar(double a);
+public static double COJAC_MAGIC_asDerivativeVar(double a);
 public static double COJAC_MAGIC_derivative(double a);
 ```
 
@@ -580,7 +583,7 @@ Let's show them in action with a small example.
 ```java
 public class AutoDiffForward {
   public static double COJAC_MAGIC_derivative(double a) { return 0; }
-  public static double asDerivativeVar(double a) { return a; }
+  public static double COJAC_MAGIC_asDerivativeVar(double a) { return a; }
   
   static double someFunction(double x, double a, double b) {
     double res=a*x*x;     // the computation can be complex,
@@ -591,7 +594,7 @@ public class AutoDiffForward {
   
   public static void main(String[] args) {
     double x=2;
-    x=asDerivativeVar(x);  // we'll compute df/dx
+    x=COJAC_MAGIC_asDerivativeVar(x);  // we'll compute df/dx
     double y=someFunction(x, 3, 4);
     System.out.println("f(2):  "+y);
     System.out.println("f'(2): "+COJAC_MAGIC_derivative(y));
@@ -620,7 +623,7 @@ Here is a small demo.
 
 ```
 public class AutodiffBackwardDemo {
-    public static void COJAC_MAGIC_computePartialDerivatives(double a) {}
+    public static void   COJAC_MAGIC_computePartialDerivatives(double a) {}
     public static double COJAC_MAGIC_partialDerivativeIn(double a) { return 0;}
 
     public static double somePolynomial0(double x, double y) {
