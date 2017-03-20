@@ -585,12 +585,8 @@ public class AutoDiffForward {
     System.out.println("f(2):  "+y);
     System.out.println("f'(2): "+COJAC_MAGIC_derivative(y));
   }
-```
 
-And we run it with the appropriate Derivation wrapper:
-
-```
-prompt> java -javaagent:cojac.jar="-Ra" AutoDiffForward
+$ java -javaagent:cojac.jar="-Ra" AutoDiffForward
 f(x):  21.0
 f'(x): 16.0
 ```
