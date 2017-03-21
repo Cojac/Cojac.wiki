@@ -886,11 +886,6 @@ point numbers are being passed around.
 use it), but it has not been thoroughly  tested yet, so we expect some problems 
 with Java8 lambdas (version 1.4.1 has fixed some problems).
 
-* In case of `class A extends J` where `J` is from the java library, and
-offers a method `f()` (with floating point parameters/result) that `A` does
-not redefine : suppose the declaration `A a`, then the call `a.f(...)` fails,
-whereas `((J)a).f(...)` is OK. This should be fixed in version 1.4.1.
-
 * We don't handle the possible use of Java reflection (in case of method 
 invocations via reflection, we don't apply the necessary transformations). 
 
