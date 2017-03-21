@@ -20,15 +20,18 @@
   
 3. [COJAC: the arithmetic behavior toolkit ](home#3---cojac-the-arithmetic-behavior-toolkit)  
     3.1 ["Double-as-float" behavior](home#31---double-as-float-behavior)  
-    3.2 ["Rounding mode" behavior](home#22---rounding-mode-behavior)    
-    3.3 ["Epsilon-fuzzer" behavior](home#23---epsilon-fuzzer-behavior)      
+    3.2 ["Rounding mode" behavior](home#32---rounding-mode-behavior)    
+    3.3 ["Epsilon-fuzzer" behavior](home#33---epsilon-fuzzer-behavior)      
 
 4. [COJAC: the enriching wrapper](home#4---cojac-the-enriching-wrapper)  
     4.1 [Our wrapping mechanism](home#41---our-wrapping-mechanism)  
     4.2 [Wrapper "BigDecimal"](home#42---wrapper-bigdecimal)  
     4.3 [Wrapper "Interval computation"](home#43---wrapper-interval-computation)  
     4.4 [Wrapper "Discrete stochastic arithmetic"](home#44---wrapper-discrete-stochastic-arithmetic)  
-    4.5 [Wrapper "Automatic differentiation"](home#45---wrapper-automatic-differentiation)
+    4.5 [Wrapper "Automatic differentiation (forward mode)"](home#45---wrapper-automatic-differentiation-forward-mode)
+    4.6 [Wrapper "Automatic differentiation (backward mode)"](home#46---wrapper-automatic-differentiation-backward-mode)
+    4.7 [Wrapper "Symbolic expressions" (and functions)](home#47---wrapper-symbolic-expressions-and-functions)
+    4.8 [Wrapper "Chebfun"](home#48---wrapper-chebfun)
 
 5. [Detailed usage](home#5---detailed-usage)  
 
