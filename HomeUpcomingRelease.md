@@ -773,7 +773,7 @@ computation, automatic differentiation, symbolic processing, chebfun and more.
                     file (used for Delta-Debugging)
  -Beroundd          Emulate "round" (biased) randomly
  -Beroundu          Emulate "round" (biased) up
- -Bfuz              toggles CMP results for operands too close together
+ -Bfuz              toggle CMP results for operands too close together
  -Bnroundd          Change the CPU rounding mode toward minus infinity
  -Bnroundu          Change the CPU rounding mode toward plus infinity
  -Bnroundz          Change the CPU rounding mode toward zero
