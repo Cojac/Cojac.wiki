@@ -122,7 +122,7 @@ similar tool not limited to the Java world (it acts on any Linux binary).
 The concept of _numerical problem sniffer_ is presented in our 
 [article](http://drdobbs.com/testing/232601564) published by Dr Dobb's 
 (remember how cool this journal was?). The revolutionary (but still experimental) 
-_wrapping feature_ is brand new and has not yet been discussed in any paper.
+_wrapping feature_ has not yet been discussed in a scientific paper.
 
 Any comment/feedback is welcome!
 
@@ -163,7 +163,7 @@ The COJAC sniffer tracks the following kinds of event:
  * *NaN or Infinite results*: an operations leads to NaN or Infinity, from 
  finite non-NaN operands. Example: `Math.acos(1.00001)`
  
-Note that all these example expressions, when written verbatim in Java, 
+Note that nearly all these example expressions, when written verbatim in Java, 
 are evaluated at compile-time because they involve only literal values; so in 
 that (uninteresting) case, the problems won't be detected by COJAC (see 
 [known issues](home#51---issues-with-the-sniffer)).
@@ -228,10 +228,10 @@ and part of the class Bar (the whole method fct(), plus lines 1 to 25, plus line
   `-Only com.pkg.Foo{fct()I,1-25,34,99_22-27,100};com.pkg.bar`
 
 Another experimental feature (well, everything in COJAC is experimental, right?)
-is to handle XML files as a means to represent what COJAC changes. An option can 
-generate such a file, another option can read such a (possibly modified) file to 
-drive the instrumentation. We used that mechanism for our Delta-Debugging 
-experiments.
+is to handle XML files as a means to represent what COJAC is changing in your 
+bytecode. An option can generate such a file, another option can read such a 
+(possibly modified) file to drive the instrumentation. We used that mechanism 
+for our Delta-Debugging experiments.
 
 --------------------------------------------------
 ## 2.4 - Configuring how COJAC will signal the detected problems
@@ -352,23 +352,21 @@ which COJAC somehow redefines the standard operations on `float`/`double`.
 Shouting a warning message when an operation suffers from a numerical artifact is 
 not the only possible change in the arithmetic behavior we have implemented.
 
-There is a set of tricks that are commonly used to track potential numerical 
-instabilities (see e.g. [that paper]
+In the domain of scientific computing, there is a set of tricks that are 
+commonly used to track potential numerical instabilities (see e.g. [that paper]
 (http://www.davidhbailey.com/dhbpapers/numerical-bugs.pdf)
-from Bailey). 
-
-We have equipped COJAC with a couple of typical techniques that 
-have been proposed to help detect numerical instabilities. The idea is to change 
-a little bit the computation, just to see if the result varies slightly or 
-dramatically. 
+from Bailey). We have equipped COJAC with a couple of those techniques that help 
+to estimate the stability of some floating point procedure. The rough idea is 
+to change a little bit the computation, just to see if the result varies slightly 
+or dramatically. 
 
 
 --------------------------------------------------
 ## 3.1 - "Double-as-float" behavior
 
-In this mode, every `double` in your code acts as if it was represented in 
+In this mode, every `double` in your code acts as if it were represented in 
 single-precision (like a `float`). COJAC offers the most elegant way to experiment
-with this well-known trick. 
+this well-known trick. 
 
 Research papers have discussed how Delta-Debugging can be applied in that context,
 to detect which data needs to be represented in double-precision and which can safely
@@ -388,9 +386,9 @@ In this mode, the user can override the rounding mode of the computations, a set
 that is normally not accessible at all in Java (this has been strongly criticized). We
 offer this feature in two flavors: 
 
-* for a common CPU architecture, we have implemented via JNI a native way to 
-set the rounding mode of the CPU in an OS-specific way. So instead of ROUND-TO-NEAREST, 
-you can now specify ROUND-UP, ROUND-DOWN, or ROUND-TOWARDS-ZERO
+* for a common CPU architecture, we have implemented (via JNI) a native way to 
+set the rounding mode of the CPU in an OS-specific way. So instead of the default 
+ROUND-TO-NEAREST, you can now specify ROUND-UP, ROUND-DOWN, or ROUND-TOWARDS-ZERO.
 
 * a more naive/sloppy realization in pure Java consists in simulating another 
 rounding mode by simply adding an ulp in the corresponding direction. You have 
@@ -480,8 +478,7 @@ public class HelloBigDecimal {
 }
 ```
 
-Compare those executions (standard doubles, 3-digits BigDecimals, 50-digit 
-BigDecimals): 
+Compare those executions (standard doubles, 3- or 50-digit BigDecimals): 
 
 ```
 $ java demo.HelloBigDecimal
@@ -551,18 +548,11 @@ situation dramatically changes thanks to COJAC.
 
 In the "forward mode" Autodiff model, you somehow "mark" one of your input data as 
 the independent variable (say X) of interest; then whatever computation that data is
-injected in will be equipped with differentiation: all those results somehow 
-store as a second component the derivative in X. 
+injected in will be equipped with differentiation: all those downstream results 
+somehow store as a second component the derivative in X. 
 
-This wrapper is activated with the option `-Ra`. 
-Here are the magic methods that are provided:
-
-```java
-public static double COJAC_MAGIC_asDerivativeVar(double a);
-public static double COJAC_MAGIC_derivative(double a);
-```
-
-Let's show them in action with a small example.
+This wrapper is activated with the option `-Ra`. Let's show the wrapper and its
+magic methods in action with a small example.
 
 ```java
 public class AutoDiffForward {
@@ -595,7 +585,7 @@ f'(x): 16.0
 Just to insist: Autodiff is an awesome idea. In the "backward mode" Autodiff 
 model, you perform your various computations, and then you tell one of the results 
 that you are interested in every possible partial derivative. Suddenly, each 
-number variable is getting aware of its role as a independent variable and is
+number variable is getting aware of its role as an independent variable and is
 happy to give you the corresponding partial derivative. 
 
 Here is a small demo. 
@@ -605,7 +595,7 @@ public class AutodiffBackwardDemo {
     public static void   COJAC_MAGIC_computePartialDerivatives(double a) {}
     public static double COJAC_MAGIC_partialDerivativeIn(double a) { return 0;}
 
-    public static double somePolynomial0(double x, double y) {
+    public static double somePolynomial(double x, double y) {
         return 3*x*x + 2*y;
     }
 
@@ -627,7 +617,7 @@ Symbolic computation is the jewel concept at the heart of brilliant environments
 like Mathematica or WolframAlpha. Apparently, the way C or Java processes `float`
 or `double` numbers is light-years away from that. Before COJAC, the only means 
 to play with symbolic expressions in Java was to find/develop a library that
-defines new classes for the numbers and methods to combine them with math 
+defines new classes for the numbers, along with methods to combine them with math 
 operations. 
 
 But, although Java processes standard types purely numerically, there is still a 
@@ -715,7 +705,7 @@ bridge from standard Java code to Mathematica-like processing!
 
 ## 4.8 - Wrapper "Chebfun"
 
-The previous section just shows how our plain old `double` data are promoted
+The previous section has just shown how our plain old `double` data are promoted
 to symbolic functions `f(x)`. It happens that mathematicians have invented 
 many ways to represent a real function. Instead of a direct formula, one can 
 also decide to represent it as a polynomial approximation. In this context, 
@@ -759,8 +749,8 @@ Chebfun(degree:32 (effective:19)), [6.0, 5.98, 5.94, ... 3.003, 3.0],
 # 5 - Detailed usage
 
 
-Here is a manpage-like description of COJAC, as produced by the help 
-option. 
+Here is a manpage-like description of COJAC, as produced by the --help 
+flag. 
 
 ```
 usage: java -javaagent:cojac.jar="[OPTIONS]" YourApp [appArgs]
@@ -781,12 +771,12 @@ computation, automatic differentiation, symbolic processing, chebfun and more.
                     (used for Delta-Debugging)
  -Bddwrite <file>   Write the located effect of an ArithmeticBehavior to an XML
                     file (used for Delta-Debugging)
- -Beroundd          Emulate "round" (Biased) randomly
+ -Beroundd          Emulate "round" (biased) randomly
  -Beroundu          Emulate "round" (biased) up
  -Bfuz              toggles CMP results for operands too close together
- -Bnroundd          Change the CPU's rounding mode toward minus infinity
- -Bnroundu          Change the CPU's rounding mode toward plus infinity
- -Bnroundz          Change the CPU's rounding mode toward zero
+ -Bnroundd          Change the CPU rounding mode toward minus infinity
+ -Bnroundu          Change the CPU rounding mode toward plus infinity
+ -Bnroundz          Change the CPU rounding mode toward zero
  -Bpr <nbOfBits>    limit the precision of a double's mantissa.Example: -Bpr 8
                     emulates eight-significant bits floats and doubles
  -Ca                Sniff everywhere (this is the default behavior)
@@ -823,7 +813,7 @@ computation, automatic differentiation, symbolic processing, chebfun and more.
  -Rddwrite <file>   Write the located effect of the Wrapper to an XML file (used
                     for Delta-Debugging)
  -Ri                Use interval computation wrapping
- -RnoUnstableCmp    Disable unstability checks in comparisons, for the Interval
+ -RnoUnstableCmp    Disable unstability checks in comparisons, eg for the Interval
                     or Stochastic wrappers
  -Rs                Use discrete stochastic arithmetic wrapping
  -Rsymb             Use symbolic wrapping
@@ -861,7 +851,7 @@ computation, automatic differentiation, symbolic processing, chebfun and more.
 --------------------------------------------------
 # 6 - Limitations and known issues
 
-This section discusses a couple of issues for the current version of Cojac.
+This section discusses a couple of issues for the current version of COJAC.
 
 ## 6.1 - Issues with the sniffer
 
@@ -894,12 +884,12 @@ point numbers are being passed around.
 
 * We have tried to handle `invokedynamic` (at least how Java8 compilers 
 use it), but it has not been thoroughly  tested yet, so we expect some problems 
-with Java8 lambdas (Cojac 1.4.1 has fixed some problems).
+with Java8 lambdas (version 1.4.1 has fixed some problems).
 
 * In case of `class A extends J` where `J` is from the java library, and
 offers a method `f()` (with floating point parameters/result) that `A` does
 not redefine : suppose the declaration `A a`, then the call `a.f(...)` fails,
-whereas `((J)a).f(...)` is OK. This should be fixed in Cojac 1.4.1.
+whereas `((J)a).f(...)` is OK. This should be fixed in version 1.4.1.
 
 * We don't handle the possible use of Java reflection (in case of method 
 invocations via reflection, we don't apply the necessary transformations). 
@@ -934,6 +924,6 @@ have been involved in some way in the COJAC project:
 - Romain Monnard (without whom the "wrapping" would still be an unimplemented dream - many thanks!)
 - Prof. Richard Baltensperger (for patienlty explaining what is Chebfun and how it works)
 - Sylvain Julmy (for populating 3 "rich number" types)
-- Lucy Linder (for improving the whole, preparing the release on GitHub, design the first two videos, and more - many thanks!)
+- Lucy Linder (for improving the whole, preparing the release on GitHub, designing the first two videos, the logo, and more - many thanks!)
 - Valentin Gazzola (for adding new ways to modify the artithmetic behavior, eg rounding mode changing and double-as-float)
 - Rémi Badoud (for working on the Symbolic+Chebfun wrappers, and on the Delta-Debugging infrastructure)
