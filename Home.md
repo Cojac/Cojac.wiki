@@ -739,9 +739,7 @@ public class HelloChebfun {
         System.out.println(COJAC_MAGIC_evaluateAt(c, 0.5));
     }
 }
-```
 
-```
 $ java -javaagent:cojac.jar="-Rcheb" demo.HelloChebfun
 Chebfun(degree:32 (effective:19)), [6.0, 5.98, 5.94, ... 3.003, 3.0], 
                               fft: [4.24, 1.45, 0.24 ... -4.4E-16]
