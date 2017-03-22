@@ -29,7 +29,7 @@
     4.3 [Wrapper "Interval computation"](home#43---wrapper-interval-computation)  
     4.4 [Wrapper "Discrete stochastic arithmetic"](home#44---wrapper-discrete-stochastic-arithmetic)  
     4.5 [Wrapper "Automatic differentiation (forward mode)"](home#45---wrapper-automatic-differentiation-forward-mode)  
-    4.6 [Wrapper "Automatic differentiation (backward mode)"](home#46---wrapper-automatic-differentiation-backward-mode)  
+    4.6 [Wrapper "Automatic differentiation (reverse mode)"](home#46---wrapper-automatic-differentiation-reverse-mode)  
     4.7 [Wrapper "Symbolic expressions" (and functions)](home#47---wrapper-symbolic-expressions-and-functions)  
     4.8 [Wrapper "Chebfun"](home#48---wrapper-chebfun)  
 
@@ -583,9 +583,9 @@ f(x):  21.0
 f'(x): 16.0
 ```
 
-## 4.6 - Wrapper "Automatic differentiation" ("backward" mode)
+## 4.6 - Wrapper "Automatic differentiation" ("reverse" mode)
 
-Just to insist: Autodiff is an awesome idea. In the "backward mode" Autodiff 
+Just to insist: Autodiff is an awesome idea. In the "reverse mode" Autodiff 
 model, you perform your various computations, and then you tell one of the results 
 that you are interested in every possible partial derivative. Suddenly, each 
 number variable is getting aware of its role as an independent variable and is
@@ -594,7 +594,7 @@ happy to give you the corresponding partial derivative.
 Here is a small demo. 
 
 ```java
-public class AutodiffBackwardDemo {
+public class AutodiffReverseDemo {
     public static void   COJAC_MAGIC_computePartialDerivatives(double a) {}
     public static double COJAC_MAGIC_partialDerivativeIn(double a) { return 0;}
 
@@ -804,7 +804,7 @@ computation, automatic differentiation, symbolic processing, chebfun and more.
                     [1,12,112,25] from Class pkg.Foo and lines 10 to 354
                     (inclusive) from Class pkg.Bar
  -Ra                Use automatic differentiation (forward mode) wrapping
- -Rab               Use automatic differentiation (backward mode) wrapping
+ -Rab               Use automatic differentiation (reverse mode) wrapping
  -Rb <digits>       Use BigDecimal wrapping with arbitrarily high
                     precision.Example: -Rb 100 will wrap with
                     100-significant-digit BigDecimals
