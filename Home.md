@@ -804,7 +804,7 @@ computation, automatic differentiation, symbolic processing, chebfun and more.
                     [1,12,112,25] from Class pkg.Foo and lines 10 to 354
                     (inclusive) from Class pkg.Bar
  -Ra                Use automatic differentiation (forward mode) wrapping
- -Rab               Use automatic differentiation (reverse mode) wrapping
+ -Rar               Use automatic differentiation (reverse mode) wrapping
  -Rb <digits>       Use BigDecimal wrapping with arbitrarily high
                     precision.Example: -Rb 100 will wrap with
                     100-significant-digit BigDecimals
