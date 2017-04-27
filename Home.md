@@ -475,8 +475,8 @@ public class HelloBigDecimal {
     public static void main(String[] args) {
         double m = mullerRecurrence(20);
         double r = 6.04;
-        System.out.println(m);
-        System.out.println("... should be: ~ "+r);
+        System.out.print  (m);
+        System.out.println("  ... should be: ~ "+r);
     }
 }
 ```
@@ -485,16 +485,13 @@ Compare those executions (standard doubles, 3- or 50-digit BigDecimals):
 
 ```
 $ java demo.HelloBigDecimal
-99.8985692661829
-... should be: ~ 6.04
+99.8985692661829  ... should be: ~ 6.04
 
 $ java -javaagent:cojac.jar="-Rb 3" demo.HelloBigDecimal
-100.0
-... should be: ~ 6.04
+100.0  ... should be: ~ 6.04
 
 $ java -javaagent:cojac.jar="-Rb 50" demo.HelloBigDecimal
-6.036031881081857
-... should be: ~ 6.04
+6.036031881081857  ... should be: ~ 6.04
 ```
 
 
@@ -589,12 +586,10 @@ Just to insist: Autodiff is an awesome idea. In the "reverse mode" Autodiff
 model, you perform your various computations, and then you tell one of the results 
 that you are interested in every possible partial derivative. Suddenly, each 
 number variable is getting aware of its role as an independent variable and is
-happy to give you the corresponding partial derivative. 
-
-Here is a small demo. 
+happy to give you the corresponding partial derivative. Here is a small demo. 
 
 ```java
-public class AutodiffReverseDemo {
+public class HelloAutodiffReverse {
     public static void   COJAC_MAGIC_computePartialDerivatives(double a) {}
     public static double COJAC_MAGIC_partialDerivativeIn(double a) { return 0;}
 
@@ -611,6 +606,11 @@ public class AutodiffReverseDemo {
         System.out.println("df/dy: "+COJAC_MAGIC_partialDerivativeIn(y));
     }
 }
+
+$ java -javaagent:cojac.jar="-Rad" HelloAutodiffReverse
+f(x,y): 18.0
+df/dx: 12.0
+df/dy: 2.0
 
 ```
 
