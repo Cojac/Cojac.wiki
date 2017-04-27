@@ -1,5 +1,3 @@
-[(PDF)](https://github.com/Cojac/Cojac/wiki/CojacWiki.pdf) 
-
 <p align="center">
 <img src="https://github.com/Cojac/Cojac/wiki/images/logo-cojac-512.png"
    width=196" />
