@@ -1,4 +1,4 @@
-<p align="center">
+[(PDF)](https://github.com/Cojac/Cojac/wiki/CojacWiki.pdf)<p align="center">
 <img src="https://github.com/Cojac/Cojac/wiki/images/logo-cojac-512.png"
    width=196" />
 <h1 align="center">******* COJAC User Guide *******</h1> 
@@ -44,7 +44,7 @@
 --------------------------------------------------
 # 1 - Introduction
 
-[(PDF)](https://github.com/Cojac/Cojac/wiki/CojacWiki.pdf). Welcome to COJAC, a tool that leverages in new ways the arithmetic 
+Welcome to COJAC, a tool that leverages in new ways the arithmetic 
 capabilities of the Java programming language. The idea is summarized in 
 small demos 
 on [YouTube](https://youtu.be/DqAFQfbWZOU?list=PLHLKWUtT0B7kNos1e48vKhFlGAXR1AAkF).
