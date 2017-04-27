@@ -352,8 +352,8 @@ Shouting a warning message when an operation suffers from a numerical artifact i
 not the only possible change in the arithmetic behavior we have implemented.
 
 In the domain of scientific computing, there is a set of tricks that are 
-commonly used to track potential numerical instabilities (see e.g. [that paper]
-(http://www.davidhbailey.com/dhbpapers/numerical-bugs.pdf)
+commonly used to track potential numerical instabilities (see e.g. 
+[that paper](http://www.davidhbailey.com/dhbpapers/numerical-bugs.pdf)
 from Bailey). We have equipped COJAC with a couple of those techniques that help 
 to estimate the stability of some floating point procedure. The rough idea is 
 to change a little bit the computation, just to see if the result varies slightly 
