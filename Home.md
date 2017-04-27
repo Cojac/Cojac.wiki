@@ -202,7 +202,6 @@ One way of preventing the instrumentation of a class is to use the `-Xb`
 bypass option :  
   `java -javaagent:cojac.jar="-Xb ch.eif.;com.foo.Bar"`
 
-
 This will discard the instrumentation of any class whose fully qualified name
 starts with "ch.eif." or "com.foo.Bar". 
 
@@ -336,11 +335,8 @@ The RMI service URL is parameterized by a couple of COJAC options. Here is
 the pattern and an example of default configuration:
 
 ```
-pattern:
-service:jmx:rmi:///jndi/rmi://<host>:<port>/<MBean-name>
-
-default: 
-service:jmx:rmi:///jndi/rmi://localhost:5017/COJAC
+pattern:    service:jmx:rmi:///jndi/rmi://<host>:<port>/<MBean-name>
+default:    service:jmx:rmi:///jndi/rmi://localhost:5017/COJAC
 ```
 
 You can access the management interface programmatically or using a tool such 
@@ -386,8 +382,8 @@ significant bits up to 52 (if under 23 it will apply on `float` too).
 ## 3.2 - "Rounding-mode" behavior
 
 In this mode, the user can override the rounding mode of the computations, a setting 
-that is normally not accessible at all in Java (this has been strongly criticized). We
-offer this feature in two flavors: 
+that is normally not accessible at all in Java (this has been strongly criticized). 
+We offer this feature in two flavors: 
 
 * for a common CPU architecture, we have implemented (via JNI) a native way to 
 set the rounding mode of the CPU in an OS-specific way. So instead of the default 
@@ -457,8 +453,7 @@ This wrapper is activated with the option `-Rb nDigits`, and it does not
 provide additional magic methods.
 
 Isn't it a killing feature? Your code uses standard `float`/`double` and at 
-runtime you decide to compute everything with 150 significant digits if you like!
-
+runtime you decide to compute everything with 150 significant digits if you like! 
 Here is a small demo program. 
 
 ```java
@@ -508,7 +503,7 @@ Our Interval wrapper is a toy realization of this technique. Internally, we emit
 a warning whenever the relative error of a number goes beyond a certain threshold 
 (that can be adjusted via an option).
 
-This wrapper is activated with the option `-Ri`. Two additional magic methods 
+This wrapper is activated with the option `-Ri`. Two magic methods 
 are defined for this model:
 ```java
 public static double COJAC_MAGIC_relativeError(double n);
@@ -535,9 +530,9 @@ arithmetic, and simply round up/down randomly. We claim again that the
 real breakthrough lies in the ease of our tool, which helps experimenting
 with the model.
 
-This wrapper is activated with the option `-Rs`. 
-That wrapper offers the same magic methods as our interval computation model, 
-and is similar in its way of signaling high relative errors.
+This wrapper is activated with the option `-Rs`. It offers the same magic 
+methods as our interval computation model, and is similar in its way of 
+signaling high relative errors.
 
 ## 4.5 - Wrapper "Automatic differentiation" ("forward" mode)
 
@@ -716,7 +711,6 @@ Chebyshev polynomials are especially powerful, and Trefethen et al. have studied
 the approach in breadth and depth to develop the Matlab package named *Chebfun*. 
 
 We have ported the idea within COJAC. 
-
 Again, our contribution is not on the detailed
 features set (improving that is a matter of rewriting in Java the many numerical 
 recipes that Chebfun embeds in Matlab). The COJAC port is nevertheless a 
