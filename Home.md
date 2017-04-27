@@ -1,7 +1,9 @@
-[(PDF)](https://github.com/Cojac/Cojac/wiki/CojacWiki.pdf) <p align="center">
+[(PDF)](https://github.com/Cojac/Cojac/wiki/CojacWiki.pdf) 
+
+<p align="center">
 <img src="https://github.com/Cojac/Cojac/wiki/images/logo-cojac-512.png"
    width=196" />
-<h1 align="center">******* COJAC User Guide *******</h1> <a href="https://github.com/Cojac/Cojac/wiki/CojacWiki.pdf">(PDF)</a>
+<h1 align="center">******* COJAC User Guide *******  <a href="https://github.com/Cojac/Cojac/wiki/CojacWiki.pdf">(PDF)</a> </h1>
 </p>
 
 1. [Introduction](home#1---introduction)  
