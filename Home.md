@@ -347,7 +347,7 @@ web services.
 # 3 - COJAC: the arithmetic behavior toolkit
 
 In fact, the "Numerical Sniffer" is one example of a more general mechanism in
-which COJAC somehow redefines the standard operations on `float`/`double`. 
+which COJAC somehow redefines the standard operations on `int`/`long`/`float`/`double`. 
 Shouting a warning message when an operation suffers from a numerical artifact is 
 not the only possible change in the arithmetic behavior we have implemented.
 
@@ -452,7 +452,7 @@ relies on `java.math.BigDecimal`.
 This wrapper is activated with the option `-Rb nDigits`, and it does not 
 provide additional magic methods.
 
-Isn't it a killing feature? Your code uses standard `float`/`double` and at 
+Isn't it a killer feature? Your code uses standard `float`/`double` and at 
 runtime you decide to compute everything with 150 significant digits if you like! 
 Here is a small demo program. 
 
