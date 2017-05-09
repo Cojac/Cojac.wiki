@@ -697,7 +697,8 @@ MUL(ADD(3.0,1.0),DIV(3.0,SUB(3.0,x)))
 -6.0
 ```
 
-Beside evaluating the function on a point, many advanced features could be added: 
+Beside evaluating the function on a point or take the derivative, many 
+advanced features could be added: 
 solving equations such as `f(x)=0`, computing an integral, etc. An elegant 
 bridge from standard Java code to Mathematica-like processing!
 
