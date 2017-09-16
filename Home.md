@@ -47,7 +47,7 @@
 Welcome to COJAC, a tool that leverages in new ways the arithmetic 
 capabilities of the Java programming language. The idea is summarized in 
 small demos 
-on [YouTube](https://youtu.be/DqAFQfbWZOU?list=PLHLKWUtT0B7kNos1e48vKhFlGAXR1AAkF).
+on [YouTube](https://youtu.be/eAy71M34U_I?list=PLHLKWUtT0B7kNos1e48vKhFlGAXR1AAkF).
 
 If you need a definition for the acronym "COJAC", feel free to choose one of 
 following:
