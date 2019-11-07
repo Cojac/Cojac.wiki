@@ -602,7 +602,7 @@ public class HelloAutodiffReverse {
     }
 }
 
-$ java -javaagent:cojac.jar="-Rad" HelloAutodiffReverse
+$ java -javaagent:cojac.jar="-Rar" HelloAutodiffReverse
 f(x,y): 18.0
 df/dx: 12.0
 df/dy: 2.0
