@@ -897,8 +897,7 @@ every Math.* operations with the required precision in the BigDecimal model.
 --------------------------------------------------
 # 7 - And now...
 
-...well, happy problem sniffing, and happy number wrapping!  
-<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>  ...please give us feedback :smiley: via an issue on github, or `the.google.tool@gmail.com`.  
+...well, have fun with numbers juggling! Please give us feedback :smiley: via an issue on github, or `the.google.tool@gmail.com`.  
 <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>  The COJAC Team. 
 
 --------------------------------------------------
@@ -916,5 +915,6 @@ have been involved in some way in the COJAC project:
 - Prof. Richard Baltensperger (for patiently explaining what Chebfun is and how it works)
 - Sylvain Julmy (for populating 3 "rich number" types)
 - Lucy Linder (for improving the whole, preparing the release on GitHub, designing the first two videos, drawing the logo, and more - many thanks!)
-- Valentin Gazzola (for adding new ways to modify the artithmetic behavior, eg rounding mode changing and double-as-float)
+- Valentin Gazzola (for adding new ways to modify the arithmetic behavior, eg rounding mode changing and double-as-float)
 - Rémi Badoud (for working on the Symbolic+Chebfun wrappers, and on the Delta-Debugging infrastructure)
+- Yael Iseli (for studying how COJAC behaves on six other JVM-based programming languages)
