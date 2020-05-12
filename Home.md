@@ -169,7 +169,7 @@ The COJAC sniffer tracks the following kinds of event:
 Note that nearly all these example expressions, when written verbatim in Java, 
 are evaluated at compile-time because they involve only literal values; so in 
 that (uninteresting) case, the problems won't be detected by COJAC (see 
-[known issues](home#51---issues-with-the-sniffer)).
+[known issues](home#61---issues-with-the-sniffer)).
 
 --------------------------------------------------
 ## 2.2 - Configuring what COJAC will detect
