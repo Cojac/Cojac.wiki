@@ -907,7 +907,7 @@ Several Computer Science students (and professors) from [HEIA-FR](https://www.he
 have been involved in some way in the COJAC project: 
 
 - Ruggiero Botteon and Diego Cavadini (for the very first pre-prototype)
-- Baptiste Wicht (the major contributor, strong refactoring, testing - many thanks!)
+- Baptiste Wicht (major early contributor, strong refactoring/testing - many thanks!)
 - Maxime Reymond (for an Eclipse Plugin, now (temporarily?) discontinued)
 - Vincent Pasquier (for switching to the "Java agent" technology)
 - Luis Domingues (for improving the Valgrind cousin Cojac-grind)
@@ -918,3 +918,4 @@ have been involved in some way in the COJAC project:
 - Valentin Gazzola (for adding new ways to modify the arithmetic behavior, eg rounding mode changing and double-as-float)
 - Rémi Badoud (for working on the Symbolic+Chebfun wrappers, and on the Delta-Debugging infrastructure)
 - Yael Iseli (for studying how COJAC behaves on six other JVM-based programming languages)
+- Emerald Cottet (for investigating how to integrate Unum/Posit number format)
