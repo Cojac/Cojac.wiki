@@ -919,3 +919,7 @@ have been involved in some way in the COJAC project:
 - Rémi Badoud (for working on the Symbolic+Chebfun wrappers, and on the Delta-Debugging infrastructure)
 - Yael Iseli (for studying how COJAC behaves on six other JVM-based programming languages)
 - Emerald Cottet (for investigating how to integrate Unum/Posit number format)
+- Martin Spoto (for adding a "numerical profiler" feature)
+- Cédric Tâche (for working on the integration of complex numbers and Unum/Posit numbers)
+
+
