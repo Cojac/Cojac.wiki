@@ -32,6 +32,9 @@
     4.6 [Wrapper "Automatic differentiation (reverse mode)"](home#46---wrapper-automatic-differentiation-reverse-mode)  
     4.7 [Wrapper "Symbolic expressions" (and functions)](home#47---wrapper-symbolic-expressions-and-functions)  
     4.8 [Wrapper "Chebfun"](home#48---wrapper-chebfun)  
+    4.9 [Wrapper "Complex"](home#49---wrapper-complex)  
+    4.10 [Wrapper "Posit32"](home#410---wrapper-posit32)  
+    4.11 [Wrapper "Numerical profiler"](home#411---wrapper-numerical-profiler)  
 
 5. [Detailed usage](home#5---detailed-usage)  
 
@@ -81,7 +84,7 @@ See [§4](home#4---cojac-the-enriching-wrapper). This enriching wrapper is fun
 and a bit experimental (some
 [limitations](home#62---issues-with-the-wrapper) such as quite naive models 
 implementation, 
-strong slowdown, poorly tested support for Java8 lambdas, problem when user-code 
+strong slowdown, poorly tested support for lambdas, problem when user-code 
 is "called back" from Java library...).
 
 With COJAC you don't have to modify your source code or even recompile. All 
@@ -196,7 +199,7 @@ option when you want to explicitly limit the scope of instrumentation to particu
 portions of your source code.
 
 
-### 2.3.1 - Excluding some code with -b option
+### 2.3.1 - Excluding some code with -Xb option
 
 One way of preventing the instrumentation of a class is to use the `-Xb` 
 bypass option :  
@@ -238,7 +241,7 @@ for our Delta-Debugging experiments.
 --------------------------------------------------
 ## 2.4 - Configuring how COJAC will signal the detected problems
 
-You can  choose the way COJAC will inform you when a problem occurs: 
+You can choose the way COJAC will inform you when a problem occurs: 
 
  * `-Sc`   This is the default behaviour, all the messages are printed to the 
  standard error stream
@@ -741,6 +744,124 @@ Chebfun(degree:32 (effective:19)), [6.0, 5.98, 5.94, ... 3.003, 3.0],
 4.8
 ```
 
+## 4.9 - Wrapper "Complex"
+
+In this `-Rc` mode, float/double behave like complex numbers. Yes, `Math.sqrt()` handles 
+negative numbers and gives an internally rich number (instead of NaN) which can be 
+bring its contribution to other computations. A `involving a non-real number. 
+
+```java
+public class HelloComplexNumber {
+  public static String COJAC_MAGIC_toString(double a) {
+    return "";
+  }
+
+  static double conjugate(double a) {
+    double module = Math.abs(a);
+    return module * module / a;
+  }
+
+  static double realPartOnly(double a) {
+    double realPart = (a + conjugate(a))/2;
+    return Math.abs(realPart); // just to ensure a possible tiny img part disappears
+  }
+
+  static double imaginaryPartOnly(double a) {
+    return a - realPartOnly(a);
+  }
+
+  static double imaginaryCoefficient(double a) {
+    double c = imaginaryPartOnly(a) * (-Math.sqrt(-1));
+    return Math.abs(c); // just to ensure a possible tiny img part disappears
+  }
+
+  public static void main(String[] args) {
+    double v = Math.sqrt(-9); // = 3i
+    System.out.println("Math.sqrt(-9) gives 3i, internally: " + COJAC_MAGIC_toString(v));
+    double val = 5 * v * v;     // = 5*9*i^2 = -45
+    System.out.println(val + " …should be '-45.0' (with COJAC!)");
+  }
+}
+```
+Let's run it:
+
+```
+$ java -javaagent:cojac.jar="-Rc" demo.HelloComplexNumber
+Math.sqrt(-9) gives 3i, internally: (0.0, 3.0)
+-45.0 …should be '-45.0' (with COJAC!)
+```
+
+## 4.10 - Wrapper "Posit32"
+
+In this `-Rp` mode, our floating point numbers are replaced by the Posit32 variant, 
+which is an interesting possible replacement for IEEE 754. 
+A great opportunity to have a look at the work of John Gustafson, e.g. 
+the article "Beating Floating Point at its Own Game", and the book 
+"Every Bit Counts: Posit Computing".
+
+## 4.11 - Wrapper "Numerical Profiler"
+
+We introduce the innovating concept of "numerical profiling", where the system
+watches the ongoing computations and then can suggest to rewrite some of them in
+order to be faster or numerically safer. This `-Prof` mode includes a dozen  
+recommendation clues, e.g. about using not-so-wellknown methods like 
+`Math.fma()` or `Math.log1p()`, dropping `Math.abs()`, 
+replacing `Math.pow()` when the exponent is a small integer, or approximating 
+`Math.sin()` when the angle is small. Here is a small demo:
+
+```
+public class HelloNumericalProfiler {
+  static Random rnd = new Random();
+  static double rp() {
+    return rnd.nextDouble();
+  }
+  static double demo() {
+    double a = 5.0, b = 3.0, c = 7.0;
+    double d = Math.sqrt(Double.MAX_VALUE), e = d / 2;
+    double x = 1.22122E-6, y = 1.23E-11;
+    double f, res = 0;
+    res += c + a * b;          // →  safer FMA
+    res += a * Math.pow(2, b); // → faster SCALB (and POW)
+    res -= Math.log(1.0 + x);  // →  safer LOG1P
+    res += Math.exp(x) - 1.0;  // →  safer EXPM1
+    res += Math.abs(rp());     // → faster ABS(alwaysPositive)
+    res += Math.pow(rp(), 3);  // → faster POW(…, INT_CONST)
+    f = rp() * 1E-2;
+    res += Math.sin(f);        // → faster SIN_APPROX
+    res += Math.hypot(a, b);   // → faster Math.sqrt()
+    f = Math.sqrt(d*d + e*e);  // →  safer Math.hypot()
+    if(Double.isInfinite(f))
+      res += Math.hypot(d, e);
+    return res;
+  }
+  public static void main(String[] args) {
+    double res = 0.0;
+    for(int i=0; i<100; i++)
+      res = demo();
+    System.out.println(res);
+  }
+}
+```
+
+```
+$ java -javaagent:cojac.jar="-Prof" demo.HelloNumericalProfiler
+…
+COJAC : demo.HelloNumericalProfiler.demo(HelloNumericalProfiler.java:19) :
+  Calculations like "Math.log(1.0 + x)" can be replaced by a call to 
+    Math.log1p(x) to increase precision for small values of x.
+…
+COJAC : demo.HelloNumericalProfiler.demo(HelloNumericalProfiler.java:22) :
+    Calculations like "Math.pow(x, y)" where "y" is a constant integer should 
+      be replaced by their plain maths equivalent to increase performances.
+    Additional information : Math.pow(x, 3.0) -> x*x*x
+…
+COJAC : demo.HelloNumericalProfiler.demo(HelloNumericalProfiler.java:24) :
+    sin(x) can be approximated with the estimation (x) for small values of x.
+    Additional information : maximal error : 0.0001
+    Raw data : min: 2.31137E-4 | max: 0.0097883 | count: 100
+…
+```
+
 --------------------------------------------------
 # 5 - Detailed usage
 
@@ -750,16 +871,18 @@ flag.
 
 ```
 usage: java -javaagent:cojac.jar="[OPTIONS]" YourApp [appArgs]
-            (version 1.5.0 - 2017 Mar 19)
+(version 1.6.0 - 2024 Oct 16)
 
 Nice tools to enrich Java arithmetic capabilities, on-the-fly:
-- Numerical Problem Sniffer: detects and signals arithmetic poisons like integer
-overflows, aborption, catastrophic cancellation, NaN or infinite results.
-- New float/double behaviors: double-as-floats, change rounding mode... Some
+ - Numerical Problem Sniffer: detects and signals arithmetic poisons like
+integer overflows, absorption, catastrophic cancellation, NaN or infinite
+results.
+ - New float/double behaviors: double-as-floats, change rounding mode... Some
 known tricks to track possible numerical instabilities.
-- Enriching Wrapper for float/double: wraps every double/float in richer
+ - Enriching Wrapper for float/double: wraps every double/float in richer
 objects. Current models include BigDecimal (you choose the precision!), interval
-computation, automatic differentiation, symbolic processing, chebfun and more.
+computation, automatic differentiation, symbolic processing, chebfun, complex
+numbers, one kind of Unum/Posit, and more.
 ----------------- OPTIONS -----------------
  -Bdaf              Use doubles as if they were single-precision floats
  -Bdai              Hijack doubles as low-precision intervals
@@ -767,7 +890,8 @@ computation, automatic differentiation, symbolic processing, chebfun and more.
                     (used for Delta-Debugging)
  -Bddwrite <file>   Write the located effect of an ArithmeticBehavior to an XML
                     file (used for Delta-Debugging)
- -Beroundd          Emulate "round" (biased) randomly
+ -Beroundd          Emulate "round" (biased) down
+ -Beroundr          Emulate "round" (biased) randomly
  -Beroundu          Emulate "round" (biased) up
  -Bfuz              toggle CMP results for operands too close together
  -Bnroundd          Change the CPU rounding mode toward minus infinity
@@ -798,22 +922,27 @@ computation, automatic differentiation, symbolic processing, chebfun and more.
                     instrument fully methods m1(II)I, m3() and lines
                     [1,12,112,25] from Class pkg.Foo and lines 10 to 354
                     (inclusive) from Class pkg.Bar
+ -Prof              Enable numerical profiler
  -Ra                Use automatic differentiation (forward mode) wrapping
  -Rar               Use automatic differentiation (reverse mode) wrapping
  -Rb <digits>       Use BigDecimal wrapping with arbitrarily high
                     precision.Example: -Rb 100 will wrap with
                     100-significant-digit BigDecimals
+ -Rc <strict>       Use complex number wrapping. Strict mode generates an
+                    exception when the imaginary part is lost or when a
+                    comparison between two different complex numbers is made.
  -Rcheb             Use chefun wrapping
  -Rddread <file>    Read an XML file to tune how the Wrapper behaves (used for
                     Delta-Debugging)
  -Rddwrite <file>   Write the located effect of the Wrapper to an XML file (used
                     for Delta-Debugging)
  -Ri                Use interval computation wrapping
- -RnoUnstableCmp    Disable unstability checks in comparisons, eg for the Interval
+ -RnoUnstableCmp    Disable unstability checks in comparisons, for the Interval
                     or Stochastic wrappers
+ -Rp                Use posit32 wrapping
  -Rs                Use discrete stochastic arithmetic wrapping
  -Rsymb             Use symbolic wrapping
- -RunstableAt <e>   Relative precision considered unstable, for
+ -RunstableAt <e>   Relative precision considered unstable, eg for
                     Interval/Stochastic wrappers (default 0.00001)
  -Sc                Signal problems with console messages to stderr (default
                     signaling policy)
@@ -863,9 +992,11 @@ The sniffer part of COJAC is rather stable. Here are some limitations:
 `System.out.println(3*Integer.MAX_VALUE);` does not log the overflow!
  
  * The tool targets the JVM only. We focus on Java, but it might be interesting 
- to try it on other JVM-equipped languages (Scala, Jython...). By the way, if 
+ to try it on other JVM-equipped languages (Scala, Jython…). 
+ See [a summary](https://github.com/Cojac/Cojac/wiki/COJAC-on-other-JVM-languages)
+ of our investigations. By the way, if 
  you dream of a numerical sniffer not limited to the Java world, have a look at 
- [cojac-grind](https://github.com/Cojac/cojac-grind)...
+ [cojac-grind](https://github.com/Cojac/cojac-grind)…
 
 ## 6.2 - Issues with the wrapper
 
@@ -879,8 +1010,8 @@ when arrays of numbers are involved.
 point numbers are being passed around.
 
 * We have tried to handle `invokedynamic` (at least how Java8 compilers 
-use it), but it has not been thoroughly  tested yet, so we expect some problems 
-with Java8 lambdas (version 1.4.1 has fixed some problems).
+used it), but it has not been thoroughly  tested yet, so we expect some problems 
+with Java8 lambdas.
 
 * We don't handle the possible use of Java reflection (in case of method 
 invocations via reflection, we don't apply the necessary transformations). 
@@ -921,5 +1052,5 @@ have been involved in some way in the COJAC project:
 - Emerald Cottet (for investigating how to integrate Unum/Posit number format)
 - Martin Spoto (for adding a "numerical profiler" feature)
 - Cédric Tâche (for working on the integration of complex numbers and Unum/Posit numbers)
-
+- Dimitri Julmy (for trying to investigate how to "port" COJAC on Web-Assembly (Wasm))
 
